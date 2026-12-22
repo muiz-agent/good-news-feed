@@ -155,7 +155,7 @@
   .card{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.06);transition:transform .2s ease,box-shadow .2s ease}
   .card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.09)}
   .card-art{height:128px;position:relative;overflow:hidden;flex:none}
-  .card-art .tile,.featured-art .tile,.dlg-art .tile{position:absolute}
+  .card-art .tile,.stack-art .tile,.dlg-art .tile{position:absolute}
   .card-art .big-no{position:absolute;right:14px;bottom:6px;font-size:44px;font-weight:700;letter-spacing:-.04em;color:rgba(0,0,0,.85)}
   .card-art .place{position:absolute;left:16px;top:14px;background:#fff;border:1.5px solid #000;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
   .card-body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -170,15 +170,29 @@
   .read:hover{background:var(--lime2)}
   .empty{display:none;text-align:center;padding:70px 20px;background:#fff;border-radius:var(--r)}
   .empty .hand{font-size:34px;display:block;margin-bottom:8px}
-  .featured{display:grid;grid-template-columns:1.05fr 1fr;background:#000;color:#fff;border-radius:28px;overflow:hidden;margin-bottom:16px}
-  .featured-art{position:relative;min-height:340px}
-  .featured-body{padding:clamp(30px,4vw,54px);display:flex;flex-direction:column;gap:16px;justify-content:center}
-  .featured-body h3{font-size:clamp(30px,3.4vw,46px);line-height:1.04;letter-spacing:-.035em;margin:0;font-weight:600}
-  .featured-body p{color:rgba(255,255,255,.74);margin:0;font-size:16.5px;max-width:48ch}
-  .featured .hand{color:var(--lime);font-size:30px}
-  .featured-stats{display:flex;gap:34px;flex-wrap:wrap}
-  .featured-stats b{font-size:34px;letter-spacing:-.03em;display:block;line-height:1;color:var(--lime)}
-  .featured-stats span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+  /* stacked featured cards: each sticks, the next rises over it */
+  .stack{max-width:1020px;margin:0 auto 44px}
+  .stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+  .stack-head .hand{font-size:30px;transform:rotate(-2deg);display:inline-block}
+  .stack-hint{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stack-card{position:sticky;top:calc(96px + var(--i)*10px);display:grid;grid-template-columns:1.08fr .92fr;height:clamp(480px,calc(100vh - 132px),604px);border:1.5px solid #000;border-radius:30px;overflow:hidden;margin-bottom:clamp(44px,11vh,104px);box-shadow:0 18px 50px rgba(0,0,0,.13);transform-origin:center top;will-change:transform}
+  .stack-card:last-child{margin-bottom:0}
+  .stack-body{padding:clamp(30px,3.6vw,48px);display:flex;flex-direction:column;gap:13px;justify-content:center;min-width:0}
+  .stack-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .stack-place{background:#fff;border:1.5px solid #000;border-radius:999px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stack-index{font-size:15px;font-weight:700;letter-spacing:.06em;background:#000;color:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap}
+  .stack-body h3{font-size:clamp(31px,3.5vw,47px);line-height:1.03;letter-spacing:-.035em;margin:0;font-weight:600}
+  .stack-body p{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);max-width:46ch}
+  .stack .hand{font-size:30px}
+  .stack-meta{font-size:13.5px;font-weight:600;color:rgba(0,0,0,.62)}
+  .stack-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  .stack-actions .btn{background:#fff}
+  .stack-actions .btn:hover{background:var(--lime2)}
+  .stack-art{position:relative;overflow:hidden;min-height:0}
+  .stack-art .big-no{position:absolute;right:22px;bottom:10px;font-size:clamp(72px,9vw,128px);font-weight:700;letter-spacing:-.05em;line-height:1;color:rgba(0,0,0,.85)}
+  .featured-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .featured-stats b{font-size:29px;letter-spacing:-.03em;display:block;line-height:1}
+  .featured-stats span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:rgba(0,0,0,.6);font-weight:600}
 
   /* ---------- pipeline ---------- */
   .pipe-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px;align-items:start}
@@ -270,8 +284,15 @@
     .hero-grid,.sec-head,.faq,.cta{grid-template-columns:1fr}
     .mosaic{grid-template-columns:repeat(7,1fr);margin:0}
     .mosaic .tile:nth-child(n+22){display:none}
-    .featured{grid-template-columns:1fr}
-    .featured-art{min-height:220px}
+    .stack-card{grid-template-columns:1fr;grid-template-rows:138px 1fr;top:calc(122px + var(--i)*8px);height:clamp(540px,calc(100dvh - 140px),664px);border-radius:26px;margin-bottom:clamp(36px,9vh,80px)}
+    .stack-art{order:-1}
+    .stack-art .big-no{font-size:64px;right:16px;bottom:2px}
+    .stack-body{padding:22px 24px 26px;gap:10px;justify-content:flex-start}
+    .stack-body h3{font-size:clamp(26px,7.4vw,33px)}
+    .stack-body p{font-size:15.5px}
+    .stack .hand{font-size:25px}
+    .featured-stats{gap:20px}
+    .featured-stats b{font-size:23px}
     .foot-grid{grid-template-columns:1fr 1fr}
     section{padding-top:80px}
     .feed-tools{top:78px}
@@ -294,7 +315,7 @@
   .skip{position:absolute;left:16px;top:-60px;z-index:100;background:#000;color:#fff;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;transition:top .2s ease}
   .skip:focus{top:14px}
   :focus-visible{outline:3px solid #000;outline-offset:2px;border-radius:6px}
-  .blackband :focus-visible,.featured :focus-visible,.console :focus-visible{outline-color:var(--lime)}
+  .blackband :focus-visible,.console :focus-visible{outline-color:var(--lime)}
   .card-title-btn{background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
   .card-title-btn:hover{text-decoration:underline}
   @media (prefers-reduced-motion:reduce){
@@ -303,6 +324,7 @@
     .reveal{opacity:1;transform:none;transition:none}
     h1 .rot span{transition:none}
     .card,.btn{transition:none}
+    .stack-card{position:relative;top:auto;height:auto;min-height:0}
   }
 </style>
 </head>
@@ -434,7 +456,7 @@
         <p data-i18n="feed_p">Snapshot curated 22 December 2026 from named publishers. Tap any card for the short version, or jump straight to the linked report and read it in full.</p>
       </div>
 
-      <article class="featured reveal" id="featured"></article>
+      <div class="stack" id="featured"></div>
 
       <div class="feed-tools" role="region" aria-label="Feed filters">
         <div class="chips" id="region-chips"></div>
@@ -739,7 +761,8 @@ var STORIES=[
  xEn:"Camera traps recorded five tigers, including two cubs, in Salak Phra after prey populations were restored since 2011.",
  xId:"Kamera jebak merekam lima harimau termasuk dua anak di Salak Phra setelah mangsa dipulihkan sejak 2011."}
 ];
-var FEATURED_ID=2;
+var FEATURED_IDS=[2,6,15,21,9,11];
+var STACK_COLORS=["#c4f041","#f3bd77","#bce6fa","#e0f661","#fa8e66","#aac2aa"];
 
 /* ---------------- i18n ---------------- */
 var ID={
@@ -795,14 +818,16 @@ dlg_read:"Baca sumbernya",dlg_copy:"Salin tautan cerita",dlg_copied:"Tersalin �
 var STR={
 en:{regions:{all:"All regions",id:"Indonesia",sea:"Southeast Asia",world:"World"},
  cats:{all:"All topics",wildlife:"Wildlife",environment:"Environment",community:"Community",health:"Health",innovation:"Innovation"},
- read:"Read source",featured_hand:"story of the snapshot",featured_src:"Source",
+ read:"Read source",featured_hand:"six stories to start with",featured_src:"Source",
+ stack_hint:"Keep scrolling ↓",stack_pos:function(i,n){return "Story "+i+" of "+n;},
  fstat1:"orangutans released since 2016",fstat2:"babies born in the wild",fstat3:"national park, West Kalimantan",
  count:function(n,total){return "Showing "+n+" of "+total+" stories · featured story included";},
  rot:["good","hopeful","kind","bright"],
  runAgain:"Run it again",running:"Running…"},
 id:{regions:{all:"Semua wilayah",id:"Indonesia",sea:"Asia Tenggara",world:"Dunia"},
  cats:{all:"Semua topik",wildlife:"Satwa liar",environment:"Lingkungan",community:"Komunitas",health:"Kesehatan",innovation:"Inovasi"},
- read:"Baca sumber",featured_hand:"cerita utama potret ini",featured_src:"Sumber",
+ read:"Baca sumber",featured_hand:"enam cerita untuk memulai",featured_src:"Sumber",
+ stack_hint:"Terus gulir ↓",stack_pos:function(i,n){return "Cerita "+i+" dari "+n;},
  fstat1:"orangutan dilepas sejak 2016",fstat2:"bayi lahir di alam liar",fstat3:"taman nasional, Kalimantan Barat",
  count:function(n,total){return "Menampilkan "+n+" dari "+total+" cerita · cerita utama termasuk";},
  rot:["baik","hangat","cerah","indah"],
@@ -869,20 +894,71 @@ function place(s){return lang==="id"?s.placeId:s.placeEn}
 function date(s){return lang==="id"?s.dateId:s.dateEn}
 
 function renderFeatured(){
-  var s=STORIES.filter(function(x){return x.id===FEATURED_ID})[0];
   var st=STR[lang];
-  $("#featured").innerHTML=
-    '<div class="featured-art">'+artHTML(s,true)+
-      '<span class="place" style="position:absolute;left:18px;top:18px;background:#fff;border:1.5px solid #000;border-radius:999px;padding:5px 13px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000">'+esc(place(s))+"</span></div>"+
-    '<div class="featured-body">'+
-      '<span class="hand">'+st.featured_hand+"</span>"+
-      "<h3>"+esc(title(s))+"</h3><p>"+esc(text(s))+"</p>"+
-      '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"+
-      '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px">'+
-        '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">↗</span></a>'+
-        '<span style="color:rgba(255,255,255,.6);font-size:13.5px;font-weight:600">'+st.featured_src+": "+esc(s.src)+" · "+esc(date(s))+"</span>"+
-      "</div></div>";
+  var picks=FEATURED_IDS.map(function(id){
+    return STORIES.filter(function(x){return x.id===id})[0];
+  });
+  var html='<div class="stack-head"><span class="hand">'+st.featured_hand+'</span>'+
+    '<span class="stack-hint">'+st.stack_hint+"</span></div>";
+  picks.forEach(function(s,i){
+    html+=
+    '<article class="stack-card" style="--i:'+i+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
+      '<div class="stack-body">'+
+        '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
+          '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+picks.length+"</span>"+
+          '<span class="sr-only">'+st.stack_pos(i+1,picks.length)+"</span></div>"+
+        '<span class="cat">'+STR[lang].cats[s.cat]+" · "+STR[lang].regions[s.region]+"</span>"+
+        '<h3><button type="button" class="card-title-btn" data-stack-open="'+s.id+'">'+esc(title(s))+"</button></h3>"+
+        "<p>"+esc(text(s))+"</p>"+
+        (s.id===2
+          ? '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"
+          : "")+
+        '<div class="stack-actions">'+
+          '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
+          '<span class="stack-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
+        "</div>"+
+      "</div>"+
+      '<div class="stack-art" aria-hidden="true">'+artHTML(s,true)+
+        '<span class="big-no">'+(i+1)+"</span></div>"+
+    "</article>";
+  });
+  $("#featured").innerHTML=html;
+  $("#featured").querySelectorAll("[data-stack-open]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=Number(btn.getAttribute("data-stack-open"));
+      openStory(STORIES.filter(function(x){return x.id===id})[0]);
+    });
+  });
+  updateStack();
 }
+
+/* covered stack cards shrink slightly behind the next one */
+var stackTicking=false;
+function updateStack(){
+  var cards=document.querySelectorAll(".stack-card");
+  if(!cards.length)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    cards.forEach(function(c){c.style.transform="";c.style.filter=""});
+    return;
+  }
+  for(var i=0;i<cards.length-1;i++){
+    var nextTop=cards[i+1].getBoundingClientRect().top;
+    var stickyTop=parseFloat(window.getComputedStyle(cards[i]).top)||0;
+    var travel=Math.max(240,window.innerHeight*0.72);
+    var p=1-(nextTop-stickyTop)/travel;
+    p=Math.max(0,Math.min(1,p));
+    cards[i].style.transform="scale("+(1-p*0.08).toFixed(4)+")";
+    cards[i].style.filter="brightness("+(1-p*0.07).toFixed(4)+")";
+  }
+  cards[cards.length-1].style.transform="";
+  cards[cards.length-1].style.filter="";
+}
+window.addEventListener("scroll",function(){
+  if(stackTicking)return;
+  stackTicking=true;
+  window.requestAnimationFrame(function(){stackTicking=false;updateStack()});
+},{passive:true});
+window.addEventListener("resize",updateStack);
 
 function chipRow(container,keys,labels,counts,current,onPick){
   container.innerHTML="";
