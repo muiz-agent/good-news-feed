@@ -281,6 +281,9 @@
   }
   @media (max-width:820px){
     html{scroll-padding-top:118px}
+    /* #sources is a card inside #how, not a section: it has no section
+       padding above its heading, so it needs its own landing clearance */
+    #sources{scroll-margin-top:14px}
     .wrap{padding:0 18px}
     .nav-shell{top:10px;padding:0 10px}
     .nav{flex-wrap:wrap;border-radius:22px;padding:7px 10px 5px 14px;gap:4px 6px;max-width:100%}
@@ -1208,6 +1211,66 @@ $("#lang-en").addEventListener("click",function(){setLang("en")});
 $("#lang-id").addEventListener("click",function(){setLang("id")});
 
 buildRotator();renderChips();renderFeed();renderRegistry();
+
+/* Anchor landing guard. scroll-padding-top alone proved unreliable on a
+   real phone: opening the page with #sources left the registry heading
+   hidden under the fixed nav even though the padding was in the file
+   (the browser may ignore it, the nav may render taller than assumed,
+   or late font loading may shift the layout after the jump). After any
+   anchor navigation settles, measure the nav's real bottom edge and, only
+   if the target landed under it (or never arrived), correct the scroll
+   position once. A correct native landing is left completely untouched,
+   and any manual scroll by the reader cancels the guard. */
+(function(){
+  var IDS={feed:1,how:1,sources:1,faq:1};
+  var token=0,userMoved=false;
+  function docTop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+  function desiredTop(){
+    var nav=document.querySelector(".nav");
+    return (nav?nav.getBoundingClientRect().bottom:0)+18;
+  }
+  function guard(id){
+    var el=document.getElementById(id);if(!el)return;
+    var my=++token,start=Date.now(),lastY=window.scrollY,stableSince=start;
+    (function check(){
+      if(my!==token)return;
+      var now=Date.now();
+      if(Math.abs(window.scrollY-lastY)>0.5){lastY=window.scrollY;stableSince=now}
+      var settled=now-stableSince>350&&now-start>400;
+      if(settled||now-start>5000){
+        var top=docTop(el)-window.scrollY,want=desiredTop();
+        if(top<want-6||top>want+64){
+          window.scrollTo(0,Math.max(0,docTop(el)-want));
+        }
+        return;
+      }
+      setTimeout(check,120);
+    })();
+  }
+  ["touchstart","wheel","keydown","mousedown"].forEach(function(ev){
+    window.addEventListener(ev,function(){userMoved=true;token++},{passive:true});
+  });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    if(IDS[id])guard(id);
+  });
+  window.addEventListener("hashchange",function(){
+    var id=location.hash.slice(1);
+    if(IDS[id])guard(id);
+  });
+  var initial=location.hash.slice(1);
+  if(IDS[initial]){
+    guard(initial);
+    /* late layout shifts (fonts, full load) can move the target after the
+       first landing; re-check, unless the reader has taken over scrolling */
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(function(){if(!userMoved)guard(initial)});
+    }
+    window.addEventListener("load",function(){if(!userMoved)guard(initial)});
+  }
+})();
 })();
 </script>
 </body>
