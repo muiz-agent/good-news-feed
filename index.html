@@ -69,9 +69,11 @@
   .hero{padding:150px 0 0}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:40px;align-items:end}
   h1{font-size:clamp(52px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0}
-  h1 .rot{display:inline-block;position:relative;min-width:3.1em;vertical-align:bottom}
-  h1 .rot span{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .45s ease;white-space:nowrap}
-  h1 .rot span.on{position:relative;opacity:1;transform:none}
+  /* all words share one grid cell, so the slot is always as wide as the
+     longest word and the headline never shifts as words change */
+  h1 .rot{display:inline-grid;position:relative;vertical-align:bottom}
+  h1 .rot span{grid-area:1/1;justify-self:start;position:relative;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .45s ease;white-space:nowrap}
+  h1 .rot span.on{opacity:1;transform:none}
   h1 .rot span::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--lime);z-index:-1;border-radius:2px}
   .hero-side p{font-size:17px;line-height:1.5;margin:0 0 22px;max-width:34ch}
   .hero-note{font-size:26px;transform:rotate(-3deg);display:inline-block;margin-bottom:14px}
@@ -99,7 +101,8 @@
 
   /* ticker */
   .ticker{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:var(--white)}
-  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear infinite}
+  /* one pass, then still: nothing on the page moves endlessly */
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear 1}
   .ticker span{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;white-space:nowrap;display:flex;align-items:center;gap:36px}
   .ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid #000}
   @keyframes tick{to{transform:translateX(-50%)}}
@@ -121,13 +124,18 @@
   .orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;letter-spacing:-.02em;font-size:clamp(15px,2vw,20px);padding:12px;z-index:1}
   /* the eight chips orbit the still core; each chip counter-rotates at the
      same rate so its label stays upright and readable all the way round */
-  .orbit-rotor{position:absolute;inset:0;animation:orbit-spin 40s linear infinite;will-change:transform}
-  .orbit .sat{position:absolute;width:19%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:8px;transform:translate(-50%,-50%);animation:orbit-counter 40s linear infinite;will-change:transform}
+  /* a single turn when the diagram first comes into view, then still
+     for good, resting exactly where it started */
+  .orbit-rotor{position:absolute;inset:0;animation:orbit-spin 40s linear 1;will-change:transform}
+  .orbit .sat{position:absolute;width:19%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:8px;transform:translate(-50%,-50%);animation:orbit-counter 40s linear 1;will-change:transform}
   .orbit .sat.c{border-radius:50%}
   .orbit .sat.s{border-radius:14px}
   @keyframes orbit-spin{to{transform:rotate(360deg)}}
   @keyframes orbit-counter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
   .orbit:hover .orbit-rotor,.orbit:hover .sat{animation-play-state:paused}
+  /* paused by script whenever the diagram is off screen or the page is
+     in the background; the 40s spin itself is unchanged */
+  .orbit.motion-paused .orbit-rotor,.orbit.motion-paused .sat{animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){
     .orbit-rotor,.orbit .sat{animation:none}
   }
@@ -417,8 +425,8 @@
     <div class="hero-grid">
       <div>
         <span class="hand hero-note" data-i18n="hero_note">no doomscrolling here, promise</span>
-        <h1><span data-i18n="hero_h1a">Only the</span>
-          <span class="sr-only" data-i18n="hero_rot_sr">good</span><span class="rot" id="rotator" aria-hidden="true"><span class="on">good</span><span>hopeful</span><span>kind</span><span>bright</span></span><br />
+        <h1><span data-i18n="hero_h1a">Only the</span><br />
+          <span class="sr-only" data-i18n="hero_rot_sr">good</span><span class="rot notranslate" id="rotator" translate="no" aria-hidden="true"><span class="on">good</span><span>hopeful</span><span>kind</span><span>bright</span></span><br />
           <span data-i18n="hero_h1b">stuff happening in the world.</span>
         </h1>
       </div>
@@ -460,7 +468,7 @@
         <p data-i18n="about_p">Most feeds are engineered to make you angry, because anger keeps you scrolling. This one is engineered the other way: stories are curated against a named source before they ship, and the page documents the automated discovery pipeline designed to keep it fresh.</p>
       </div>
       <div class="orbit-grid">
-        <div class="orbit reveal" aria-hidden="true">
+        <div class="orbit reveal motion-paused" aria-hidden="true">
           <div class="ring"></div>
           <div class="core" data-i18n="orbit_core">good news only</div>
           <div class="orbit-rotor">
@@ -921,19 +929,76 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   $("#ticker").innerHTML=html+html;
 })();
 
-/* ---------------- rotating word ---------------- */
-var rotTimer=null;
+/* ---------------- rotating word + orbit motion ----------------
+   Same effects, same speeds (word every 2.4s, orbit 40s a turn), but
+   nothing moves endlessly. The word runs through its list once when
+   the page first opens, then rests on the first word for good. The
+   orbit makes its single turn when it first comes into view (its
+   animation runs once in CSS). Both only move while their part of
+   the page is on screen and the page itself is in the foreground. */
+var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+var rotTimer=null,rotIdx=0,rotSteps=0,rotVisible=false,rotDone=false;
+var orbitEl=document.querySelector(".orbit"),orbitVisible=false;
+
+function rotShouldRun(){
+  return rotVisible&&!document.hidden&&!rotDone&&!reducedMotion.matches;
+}
+function rotStop(){clearInterval(rotTimer);rotTimer=null}
+function rotTick(){
+  var spans=$("#rotator").children;
+  if(!spans.length)return;
+  spans[rotIdx].classList.remove("on");
+  rotIdx=(rotIdx+1)%spans.length;
+  spans[rotIdx].classList.add("on");
+  rotSteps++;
+  if(rotSteps>=spans.length){rotDone=true;rotStop()}
+}
+function rotSync(){
+  if(rotShouldRun()){
+    if(!rotTimer)rotTimer=setInterval(rotTick,2400);
+  }else{
+    rotStop();
+  }
+}
+function orbitSync(){
+  if(orbitEl)orbitEl.classList.toggle("motion-paused",!(orbitVisible&&!document.hidden));
+}
+function motionSync(){rotSync();orbitSync()}
+
 function buildRotator(){
   var words=STR[lang].rot;
   $("#rotator").innerHTML=words.map(function(w,i){return '<span class="'+(i===0?"on":"")+'">'+w+"</span>"}).join("");
-  var idx=0,spans=$("#rotator").children;
-  clearInterval(rotTimer);
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  rotTimer=setInterval(function(){
-    spans[idx].classList.remove("on");
-    idx=(idx+1)%spans.length;
-    spans[idx].classList.add("on");
-  },2400);
+  /* switching language shows the new first word; it does not restart
+     the one run the word gets when the page first opens */
+  rotIdx=0;
+  rotStop();rotSync();
+}
+
+document.addEventListener("visibilitychange",motionSync);
+if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",function(){
+  if(reducedMotion.matches){
+    rotStop();
+    var spans=$("#rotator").children;
+    for(var i=0;i<spans.length;i++)spans[i].classList.toggle("on",i===0);
+    rotIdx=0;rotDone=true;
+  }else{
+    motionSync();
+  }
+});
+
+if("IntersectionObserver" in window){
+  var motionIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.target.id==="rotator")rotVisible=en.isIntersecting;
+      else orbitVisible=en.isIntersecting;
+    });
+    motionSync();
+  },{threshold:0});
+  motionIO.observe($("#rotator"));
+  if(orbitEl)motionIO.observe(orbitEl);
+}else{
+  rotVisible=true;orbitVisible=true;
+  motionSync();
 }
 
 /* ---------------- card art ---------------- */
