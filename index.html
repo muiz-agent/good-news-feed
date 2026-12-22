@@ -343,6 +343,10 @@
     .stack-actions{margin-top:6px;padding-top:10px;gap:8px}
     .stack-actions .btn{padding:10px 16px;min-height:42px;font-size:14px}
     .stack-meta{flex:1 1 100%;font-size:12.5px;line-height:1.4;overflow-wrap:break-word}
+    /* footer display line: scale with the viewport so the whole phrase
+       fits one line at phone widths, in English and in the longer
+       Indonesian rendering; wrapping is the safety net, never clipping */
+    .foot-big{font-size:9.4vw;white-space:normal;overflow:visible}
   }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .skip{position:absolute;left:16px;top:-60px;z-index:100;background:#000;color:#fff;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;transition:top .2s ease}
