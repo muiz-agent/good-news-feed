@@ -603,6 +603,76 @@
     .deck-ribbon{margin:4px -14px 36px;padding:9px 0}
     .deck-ribbon-track span{font-size:13px;padding:0 12px;gap:24px}
   }
+  /* ---------- desktop decks: the panel fills the screen ----------
+     Phone widths keep the rules above exactly. From 821px up the
+     sticky panel is as tall as the viewport (minus the nav), the
+     card stretches to fill it, and type, labels and buttons scale
+     up so the deck reads as a desktop surface, not a stretched
+     phone. The ghost number sits fully inside the card and the
+     actions row keeps clear of it. */
+  @media (min-width:821px){
+    .deck-panel{top:92px;min-height:calc(100vh - 116px);min-height:calc(100dvh - 116px);display:flex;flex-direction:column;padding:clamp(18px,2.7vh,24px) 30px clamp(14px,2.2vh,18px)}
+    .deck-pill{padding:9px 22px;font-size:16px;min-height:44px}
+    .deck-range{font-size:13.5px;margin-right:132px}
+    .deck-stage{flex:1;grid-template-rows:minmax(min-content,1fr);padding:clamp(14px,2.4vh,22px) 14px clamp(30px,4.4vh,38px) 64px}
+    .deck-align-left .deck-stage{padding-right:5.5%}
+    .deck-align-right .deck-stage{padding-left:max(64px,5.5%)}
+    .deck-align-center .deck-stage{padding-left:max(64px,4%);padding-right:4%}
+    .deck-bigtitle{bottom:24px}
+    .deck-bigtitle.len-s{font-size:clamp(76px,11vw,150px)}
+    .deck-bigtitle.len-m{font-size:clamp(64px,9.2vw,124px)}
+    .deck-bigtitle.len-l{font-size:clamp(52px,7.8vw,104px)}
+    .deck-card{gap:clamp(9px,1.7vh,15px);padding:clamp(24px,4vh,36px) 46px clamp(22px,3.6vh,32px);min-height:0}
+    .deck-card-top{max-width:calc(100% - 132px);gap:10px}
+    .deck-place{padding:7px 16px;font-size:12.5px}
+    .deck-index{padding:7px 15px;font-size:14.5px}
+    .deck-catrow{gap:14px}
+    .deck-catrow .cat{font-size:12.5px;padding:6px 15px}
+    .deck-icon{width:clamp(38px,5vh,46px);height:clamp(38px,5vh,46px)}
+    .deck-icon svg{width:26px;height:26px}
+    .deck-card h3.t-xl{font-size:clamp(40px,min(4.6vw,6.8vh),66px)}
+    .deck-card h3.t-lg{font-size:clamp(36px,min(3.9vw,6vh),56px)}
+    .deck-card h3.t-md{font-size:clamp(32px,min(3.4vw,5.2vh),46px)}
+    .deck-card p{font-size:clamp(16px,2.05vh,19px);line-height:1.58;max-width:68ch}
+    .deck-actions{gap:16px;padding-top:clamp(10px,1.8vh,16px);padding-right:150px}
+    .deck-actions .btn{padding:clamp(10px,1.5vh,14px) 24px;font-size:16.5px;min-height:clamp(46px,5.6vh,52px)}
+    .deck-actions .btn .arr{width:32px;height:32px;font-size:16px}
+    .deck-meta{font-size:15px}
+    .deck-ghost{right:36px;bottom:20px;font-size:118px}
+    .deck-dots{left:22px;padding:11px 6px}
+    .deck-dots button{width:24px;height:24px}
+    .deck-badge{top:76px;right:32px;width:112px;height:112px}
+    .deck-badge b{font-size:32px}
+    .deck-counter{font-size:24px}
+    .deck-keep{font-size:13px}
+  }
+  @media (min-width:821px) and (max-width:1100px){
+    .deck-panel{padding-left:24px;padding-right:24px}
+    .deck-stage{padding-left:56px}
+    .deck-align-right .deck-stage,.deck-align-center .deck-stage{padding-left:56px}
+    .deck-stage{padding-bottom:30px}
+    .deck-card{padding:28px 38px 24px;gap:12px}
+    .deck-card h3.t-xl{font-size:clamp(38px,min(4.2vw,6.4vh),54px)}
+    .deck-card h3.t-lg{font-size:clamp(34px,min(3.6vw,5.6vh),46px)}
+    .deck-card h3.t-md{font-size:clamp(30px,min(3.2vw,5vh),40px)}
+    .deck-card p{font-size:16px}
+    .deck-actions{padding-right:112px}
+    .deck-ghost{font-size:96px;right:26px;bottom:16px}
+  }
+  /* the top navigation uses the full desktop width instead of
+     sitting small in the middle */
+  @media (min-width:980px){
+    .nav-shell{padding:0 22px}
+    .nav{max-width:none;padding:9px 10px 9px 26px;gap:10px}
+    .brand{font-size:21px;gap:11px}
+    .brand .sun{width:26px;height:26px}
+    .nav-links a{font-size:15.5px;padding:11px 14px}
+    .lang button{font-size:13.5px;padding:8px 14px;min-height:36px}
+    .nav .btn{font-size:16px;padding:11px 18px;min-height:46px}
+  }
+  @media (min-width:821px) and (prefers-reduced-motion:reduce){
+    .deck-panel{min-height:0}
+  }
   @media (prefers-reduced-motion:reduce){
     .deck-badge svg,.deck-ribbon-track{animation:none}
     .deck-scroll{height:auto!important;margin-bottom:44px}
@@ -1519,8 +1589,13 @@ function updateDecks(){
        already correct when it scrolls into view */
     if(d.top!==-1&&(info.rect.bottom<-200||info.rect.top>window.innerHeight*2))return;
     var t=info.p*((n-1)+0.6);
+    /* desktop: the top card dwells longer, then flies off faster and
+       fades earlier, so it clears the next card's text instead of
+       dragging across it; phone widths keep the original timing */
+    var desk=window.innerWidth>=821;
     d.cards.forEach(function(card,i){
-      var local=Math.max(0,Math.min(1,(t-i-0.3)/0.7));
+      var local=desk?Math.max(0,Math.min(1,(t-i-0.45)/0.55))
+                    :Math.max(0,Math.min(1,(t-i-0.3)/0.7));
       var dir=Number(card.getAttribute("data-dir"))||1;
       if(i===n-1)local=0;
       if(local>=1){
@@ -1531,13 +1606,18 @@ function updateDecks(){
       }
       if(card.style.visibility==="hidden")card.style.visibility="";
       if(local>0){
-        var fade=local<0.68?1:1-(local-0.68)/0.32;
-        card.style.transform="translateY("+(-local*116).toFixed(2)+"%) translateX("+(dir*local*13).toFixed(2)+"%) rotate("+(dir*local*9).toFixed(2)+"deg) scale("+(1+local*0.02).toFixed(4)+")";
+        var fade=desk?(local<0.55?1:Math.max(0,1-(local-0.55)/0.3))
+                     :(local<0.68?1:1-(local-0.68)/0.32);
+        card.style.transform=desk
+          ?"translateY("+(-local*128).toFixed(2)+"%) translateX("+(dir*local*16).toFixed(2)+"%) rotate("+(dir*local*11).toFixed(2)+"deg) scale("+(1+local*0.02).toFixed(4)+")"
+          :"translateY("+(-local*116).toFixed(2)+"%) translateX("+(dir*local*13).toFixed(2)+"%) rotate("+(dir*local*9).toFixed(2)+"deg) scale("+(1+local*0.02).toFixed(4)+")";
         card.style.opacity=fade.toFixed(3);
         card.style.pointerEvents="none";
       }else{
         var depth=Math.min(3,Math.max(0,i-t));
-        card.style.transform="translateY("+(depth*13).toFixed(1)+"px) scale("+(1-depth*0.032).toFixed(4)+") rotate("+(dir*depth*1.15).toFixed(2)+"deg)";
+        /* desktop peek stays inside the stage so it never crosses
+           the counter row; phone keeps the original offset */
+        card.style.transform="translateY("+(depth*(desk?10:13)).toFixed(1)+"px) scale("+(1-depth*0.032).toFixed(4)+") rotate("+(dir*depth*1.15).toFixed(2)+"deg)";
         card.style.opacity="1";
         card.style.pointerEvents="";
       }
