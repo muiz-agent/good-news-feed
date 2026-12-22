@@ -61,11 +61,6 @@ The designed pipeline has five steps:
 
 Open `index.html` in any browser, or visit the live site. There is no build step and no account is needed to explore.
 
-## Contributors
-
-- Muiz — direction, story selection, and review.
-- Muse — agent (model: Muse), human-supervised by Muiz.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
