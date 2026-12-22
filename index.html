@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23c4f041' stroke='%23000' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23000'/%3E%3C/svg%3E" />
 <title>Good News Feed — Only the good stuff happening in the world</title>
-<meta name="description" content="A social feed that only shows good things happening in the world. Real, verifiable positive stories from Indonesia and beyond, every one linked to its named source. Built for poidh Base Bounty 1627." />
+<meta name="description" content="A social feed that only shows good things happening in the world. 64 real, verifiable positive stories — kindness first — from Indonesia, Southeast Asia and the world, every one linked to its named source. Built for poidh Base Bounty 1627." />
 <link rel="canonical" href="https://muiz-agent.github.io/good-news-feed/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://muiz-agent.github.io/good-news-feed/" />
@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://muiz-agent.github.io/good-news-feed/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f0f0f0; --ink:#000; --ink2:#1c1c1a; --muted:#6b6b66; --faint:#6b6b66;
@@ -390,6 +390,79 @@
   .blackband :focus-visible,.console :focus-visible{outline-color:var(--lime)}
   .card-title-btn{background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
   .card-title-btn:hover{text-decoration:underline}
+
+  /* ---------- Babs Vakwerkhuis soul: warm cream, big pastel blocks,
+     bold black lines, large rounded cards, hard offset shadows ---------- */
+  :root{--bg:#fdf3e0;--ink:#141210;--ink2:#2a2620;--muted:#5d5648;--faint:#5d5648;
+    --pink:#f7c8d8;--lav:#d9c7f0;--sun:#f9dc6b;--mint:#bfe3c6;--red:#e63b2e;
+    --line:rgba(20,18,16,.18);--r:24px;--shadow:7px 7px 0 #141210}
+  body{background-color:var(--bg);background-image:radial-gradient(rgba(20,18,16,.055) 1.2px,transparent 1.3px);background-size:26px 26px}
+  h1{font-weight:800}
+  h2{font-weight:800}
+  .nav{background:rgba(255,251,240,.94);border:2px solid #141210;box-shadow:5px 5px 0 #141210}
+  .btn{border:2px solid #141210;box-shadow:4px 4px 0 #141210;font-weight:700}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #141210}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #141210}
+  .btn.dark{box-shadow:4px 4px 0 rgba(20,18,16,.35)}
+  .hero-meta{border-top:2px solid #141210}
+  .mosaic-frame{border-top:2px solid #141210;border-bottom:2px solid #141210;background:#fffaf0}
+  .ticker{margin-top:64px;background:var(--lime);border-top:2px solid #141210;border-bottom:2px solid #141210;padding:15px 0}
+  .ticker span{font-size:15px;font-weight:800;letter-spacing:.06em}
+  .ticker span::after{background:var(--red);border:2px solid #141210}
+  .blackband{border:2.5px solid #141210;border-radius:34px;box-shadow:10px 10px 0 rgba(20,18,16,.9)}
+  .doom-pills span{border:2px solid #141210}
+  .feed-tools{background:#fffaf0;border:2px solid #141210;border-radius:26px;box-shadow:7px 7px 0 #141210}
+  .chip{border:2px solid #141210;box-shadow:3px 3px 0 #141210;font-weight:700}
+  .chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141210}
+  .search,.sort{border:2px solid #141210;box-shadow:3px 3px 0 #141210}
+  .stack{margin-bottom:8px}
+  .stack-card{border:2.5px solid #141210;border-radius:34px;box-shadow:10px 10px 0 #141210}
+  .stack-place{border:2px solid #141210;border-radius:999px}
+  .stack-body h3{font-weight:800}
+  .stack-actions .btn{background:#fff}
+  .stack-actions .btn .arr{background:var(--red);color:#fff;border:2px solid #141210;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .cat{display:inline-block;background:#fff;border:2px solid #141210;border-radius:999px;padding:4px 12px;width:fit-content}
+  .stack-body .cat{box-shadow:3px 3px 0 #141210}
+  .wave{margin:34px -6px 6px;line-height:0}
+  .wave svg{width:100%;height:44px;display:block}
+  .wave-solo{margin:96px -6px 0}
+  .grid-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin:26px 2px 24px}
+  .grid-head .hand{font-size:32px;transform:rotate(-2deg);display:inline-block}
+  .grid-head .grid-sub{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .grid{gap:24px}
+  .card{border:2px solid #141210;border-radius:26px;box-shadow:7px 7px 0 #141210;transition:transform .18s ease,box-shadow .18s ease}
+  .grid .card:nth-child(odd){transform:rotate(-.45deg)}
+  .grid .card:nth-child(even){transform:rotate(.45deg)}
+  .grid .card:hover{transform:rotate(0) translate(-2px,-3px);box-shadow:10px 11px 0 #141210}
+  .card-art{height:96px;border-bottom:2px solid #141210}
+  .card-art .place{border:2px solid #141210;max-width:calc(100% - 84px);white-space:normal;line-height:1.3;border-radius:16px}
+  .card-art .big-no{font-size:38px}
+  .card h3{font-weight:800}
+  .card p{color:var(--ink2)}
+  .card-foot{border-top:2px solid rgba(20,18,16,.25)}
+  .card .src{color:var(--ink2)}
+  .read{background:#fff;border:2px solid #141210;box-shadow:3px 3px 0 #141210}
+  .read:hover{background:var(--lime2)}
+  .empty{border:2px solid #141210;border-radius:26px;box-shadow:7px 7px 0 #141210;background:#fffaf0}
+  .pipe-card,.console,.registry,.code-card{border:2px solid #141210;border-radius:26px;box-shadow:7px 7px 0 #141210}
+  .reg-chips span{border:2px solid #141210}
+  .stats{border-top:2px solid #141210;border-bottom:2px solid #141210;background:#fffaf0}
+  .faq-card{border:2px solid #141210;box-shadow:6px 6px 0 #141210;border-radius:26px}
+  .faq-q .plus{border:2px solid #141210;box-shadow:3px 3px 0 #141210}
+  .cta{border:2.5px solid #141210;border-radius:34px;box-shadow:10px 10px 0 #141210}
+  dialog{border:2.5px solid #141210;border-radius:28px;box-shadow:10px 10px 0 rgba(20,18,16,.85)}
+  .dlg-art{border-bottom:2px solid #141210}
+  .dlg-meta span{border:2px solid #141210;background:#fffaf0}
+  footer{border-top:2px solid #141210}
+  @media (max-width:820px){
+    .stack-card{border-radius:28px;box-shadow:7px 7px 0 #141210}
+    .wave-solo{margin-top:70px}
+    .grid{gap:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grid .card{transform:none}
+    .card,.chip{transition:none}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .ticker-track{animation:none}
@@ -397,6 +470,146 @@
     h1 .rot span{transition:none}
     .card,.btn{transition:none}
     .stack-card{position:relative;top:auto;height:auto;min-height:0}
+  }
+  /* ---------- 52 stories: Babs-style themed card decks ----------
+     Each theme is a pastel panel that sticks while its cards fly up
+     and tilt away, revealing the next card peeking underneath. Card
+     height is set by the tallest card in the deck (all cards share
+     one grid cell), so no title or summary is ever clipped. */
+  body{overflow-x:clip}
+  [hidden]{display:none!important}
+  .deck-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 2px 30px}
+  .deck-nav button{border:2px solid #141210;border-radius:999px;padding:9px 17px;font-size:14px;font-weight:700;min-height:42px;box-shadow:3px 3px 0 #141210;transition:transform .15s ease,box-shadow .15s ease}
+  .deck-nav button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #141210}
+  .deck-nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141210}
+  .deck-nav .n{opacity:.55;font-weight:600;margin-left:5px}
+  .deck-scroll{position:relative;margin-bottom:30px}
+  .deck-panel{position:sticky;top:92px;border:2.5px solid #141210;border-radius:34px;box-shadow:10px 10px 0 #141210;padding:22px 26px 18px;overflow:hidden;background-image:radial-gradient(rgba(20,18,16,.07) 1.2px,transparent 1.3px);background-size:24px 24px}
+  .deck-panel::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--deck-accent);opacity:.5;top:-190px;left:-120px;pointer-events:none}
+  .deck-head{position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .deck-pill{border:2px solid #141210;border-radius:999px;background:#fffaf0;color:#141210;padding:8px 18px;font-size:14px;font-weight:800;letter-spacing:.04em;min-height:40px;box-shadow:3px 3px 0 #141210}
+  .deck-pill.dark{background:#141210;color:#fffaf0}
+  .deck-pill .n{opacity:.55;font-weight:600;margin-left:5px}
+  .deck-range{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,18,16,.72);white-space:nowrap;margin-right:104px}
+  .deck-stage{position:relative;display:grid;padding:20px 8px 40px 46px}
+  .deck-align-left .deck-stage{padding-right:11%}
+  .deck-align-right .deck-stage{padding-left:11%}
+  .deck-align-center .deck-stage{padding-left:7%;padding-right:7%}
+  .deck-bigtitle{position:absolute;z-index:0;bottom:26px;left:22px;right:22px;text-align:center;font-weight:800;letter-spacing:-.03em;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(20,18,16,.34);pointer-events:none;text-transform:uppercase}
+  .deck-bigtitle.len-s{font-size:clamp(58px,10.5vw,126px)}
+  .deck-bigtitle.len-m{font-size:clamp(48px,8.6vw,104px)}
+  .deck-bigtitle.len-l{font-size:clamp(40px,7.2vw,88px)}
+  .deck-align-left .deck-bigtitle{text-align:right}
+  .deck-align-right .deck-bigtitle{text-align:left}
+  .deck-card{grid-area:1/1;position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;min-width:0;border:2.5px solid #141210;border-radius:30px;box-shadow:9px 9px 0 #141210;padding:30px 34px 28px;overflow:hidden;will-change:transform,opacity;cursor:pointer}
+  .deck-card.variant-black{color:#fffaf0}
+  .deck-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .deck-deco i{position:absolute;display:block;opacity:.55}
+  .deck-deco .d-circle{width:190px;height:190px;border-radius:50%}
+  .deck-deco .d-arch{width:130px;height:190px;border-radius:999px 999px 0 0}
+  .deck-deco .d-ring{width:150px;height:150px;border-radius:50%;background:transparent!important;border:26px solid var(--deco)}
+  .deco-0 .d-circle{top:-84px;right:-52px}.deco-0 .d-arch{bottom:-118px;left:-44px}.deco-0 .d-ring{display:none}
+  .deco-1 .d-circle{bottom:-96px;right:-40px}.deco-1 .d-arch{top:-126px;left:34%}.deco-1 .d-ring{display:none}
+  .deco-2 .d-ring{top:-62px;right:-46px}.deco-2 .d-circle{width:120px;height:120px;bottom:-58px;left:12%}.deco-2 .d-arch{display:none}
+  .deco-3 .d-arch{bottom:-110px;right:6%}.deco-3 .d-ring{width:118px;height:118px;border-width:20px;top:-48px;left:-40px}.deco-3 .d-circle{display:none}
+  .deck-card>*{position:relative;z-index:1}
+  .deck-card-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;max-width:calc(100% - 92px)}
+  .deck-place{background:#fff;border:2px solid #141210;border-radius:999px;padding:5px 14px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.35;overflow-wrap:break-word}
+  .deck-index{flex:none;background:#141210;color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;letter-spacing:.05em}
+  .variant-black .deck-index{background:var(--lime);color:#141210}
+  .deck-catrow{display:flex;align-items:center;gap:11px}
+  .deck-catrow .cat{box-shadow:3px 3px 0 #141210;color:#141210}
+  .deck-icon{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141210;box-shadow:3px 3px 0 #141210;display:inline-flex;align-items:center;justify-content:center;color:#141210;transform:rotate(var(--icon-rot,0deg))}
+  .deck-icon svg{width:22px;height:22px;display:block}
+  .deck-card h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.04;overflow-wrap:break-word}
+  .deck-card h3.t-xl{font-size:clamp(36px,4.3vw,54px)}
+  .deck-card h3.t-lg{font-size:clamp(31px,3.7vw,45px)}
+  .deck-card h3.t-md{font-size:clamp(27px,3.1vw,37px)}
+  .deck-card p{margin:0;font-size:16.5px;line-height:1.55;max-width:54ch}
+  .variant-black p{color:rgba(255,250,240,.88)}
+  .deck-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+  .deck-actions .btn{background:#fff}
+  .variant-black .deck-actions .btn{background:var(--lime)}
+  .deck-actions .btn .arr{background:var(--red);color:#fff;border:2px solid #141210;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .deck-meta{font-size:13.5px;font-weight:600;opacity:.72;overflow-wrap:break-word}
+  .deck-ghost{position:absolute;z-index:0;right:20px;bottom:2px;font-size:92px;font-weight:800;letter-spacing:-.05em;line-height:1;opacity:.13;pointer-events:none}
+  .deck-dots{position:absolute;z-index:7;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;background:rgba(255,251,240,.92);border:2px solid #141210;border-radius:999px;padding:9px 5px;box-shadow:3px 3px 0 #141210}
+  .deck-dots button{width:20px;height:20px;border:0;background:transparent;padding:0;display:grid;place-items:center;border-radius:999px}
+  .deck-dots button::after{content:"";width:9px;height:9px;border-radius:999px;border:2px solid #141210;background:#fff;transition:height .3s ease,background .3s ease}
+  .deck-dots button.on::after{height:24px;background:#141210}
+  .deck-badge{position:absolute;z-index:7;top:60px;right:24px;width:94px;height:94px;border-radius:50%;border:2.5px solid #141210;box-shadow:5px 5px 0 #141210;display:grid;place-items:center;pointer-events:none}
+  .deck-badge svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:deck-spin 18s linear infinite}
+  .deck-badge svg text{font-family:var(--font);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+  .deck-badge b{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  @keyframes deck-spin{to{transform:rotate(360deg)}}
+  .deck-foot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .deck-counter{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .deck-keep{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgba(20,18,16,.68);white-space:nowrap}
+  .deck-ribbon{position:relative;z-index:2;margin:8px -20px 42px;border-top:2.5px solid #141210;border-bottom:2.5px solid #141210;overflow:hidden;padding:11px 0;box-shadow:0 5px 0 rgba(20,18,16,.85)}
+  .deck-ribbon.tilt-l{transform:rotate(-1.6deg)}
+  .deck-ribbon.tilt-r{transform:rotate(1.4deg)}
+  .deck-ribbon-track{display:flex;width:max-content;animation:deck-ribbon-move 24s linear infinite}
+  .deck-ribbon.rev .deck-ribbon-track{animation-direction:reverse}
+  .deck-ribbon-track span{font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;padding:0 16px;display:flex;align-items:center;gap:32px}
+  .deck-ribbon-track span::after{content:"✕";font-size:12px}
+  @keyframes deck-ribbon-move{to{transform:translateX(-50%)}}
+  @media (max-width:820px){
+    .deck-panel{top:124px;border-radius:28px;box-shadow:7px 7px 0 #141210;padding:18px 16px 15px}
+    .deck-stage{padding:18px 4px 38px 40px}
+    .deck-align-left .deck-stage,.deck-align-right .deck-stage,.deck-align-center .deck-stage{padding-left:40px;padding-right:4px}
+    .deck-card{padding:26px 26px 24px;border-radius:26px;box-shadow:7px 7px 0 #141210}
+    .deck-range{margin-right:84px}
+    .deck-badge{top:52px;right:16px;width:80px;height:80px}
+    .deck-badge b{font-size:23px}
+    .deck-dots{left:10px}
+  }
+  @media (max-width:640px){
+    .deck-nav{gap:7px;margin-bottom:24px}
+    .deck-nav button{padding:8px 13px;font-size:13px;min-height:40px}
+    /* the deck breaks slightly out of the page padding and the dots
+       overlay the card edge, so the card text gets real width and
+       the whole panel fits a phone screen while it sticks */
+    .deck-scroll{margin-left:-10px;margin-right:-10px}
+    .deck-panel{top:104px;padding:12px 10px 11px}
+    .deck-head{gap:9px}
+    .deck-pill{padding:6px 13px;font-size:12.5px;min-height:34px}
+    .deck-range{font-size:10px;letter-spacing:.08em;margin-right:62px}
+    .deck-stage{padding:12px 2px 27px 20px}
+    .deck-align-left .deck-stage,.deck-align-right .deck-stage,.deck-align-center .deck-stage{padding-left:20px;padding-right:2px}
+    .deck-card{gap:7px;padding:19px 16px 16px 21px;border-radius:24px}
+    .deck-card-top{max-width:calc(100% - 60px);gap:6px}
+    .deck-place{font-size:10px;letter-spacing:.05em;padding:4px 10px}
+    .deck-index{display:none}
+    .deck-catrow{gap:8px}
+    .deck-catrow .cat{font-size:10px;padding:3px 9px}
+    .deck-icon{width:31px;height:31px}
+    .deck-icon svg{width:17px;height:17px}
+    .deck-card h3.t-xl{font-size:28px}
+    .deck-card h3.t-lg{font-size:25px}
+    .deck-card h3.t-md{font-size:22px;line-height:1.07}
+    .deck-card p{font-size:13.5px;line-height:1.46}
+    .deck-actions{gap:7px;padding-top:9px}
+    .deck-actions .btn{padding:8px 14px;min-height:39px;font-size:13.5px}
+    .deck-actions .btn .arr{width:24px;height:24px;font-size:13px}
+    .deck-meta{flex:1 1 100%;font-size:11.5px;line-height:1.32}
+    .deck-ghost{font-size:56px;right:12px}
+    .deck-badge{top:42px;right:8px;width:65px;height:65px;box-shadow:4px 4px 0 #141210}
+    .deck-badge b{font-size:19px}
+    .deck-dots{left:3px;padding:7px 3px}
+    .deck-dots button{width:17px;height:17px}
+    .deck-bigtitle{bottom:19px;left:8px;right:8px}
+    .deck-counter{font-size:17px}
+    .deck-keep{font-size:10px}
+    .deck-ribbon{margin:4px -14px 36px;padding:9px 0}
+    .deck-ribbon-track span{font-size:13px;padding:0 12px;gap:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .deck-badge svg,.deck-ribbon-track{animation:none}
+    .deck-scroll{height:auto!important;margin-bottom:44px}
+    .deck-panel{position:relative;top:auto}
+    .deck-stage{display:flex;flex-direction:column;gap:22px}
+    .deck-card{transform:none!important;opacity:1!important;visibility:visible!important}
+    .deck-dots{display:none}
   }
 </style>
 </head>
@@ -437,8 +650,8 @@
           <a class="btn ghost" href="#how"><span data-i18n="hero_cta2">How stories are found</span></a>
         </div>
         <div class="hero-meta">
-          <div><b>22</b><span data-i18n="hm1">verified stories</span></div>
-          <div><b>10</b><span data-i18n="hm2">from Indonesia</span></div>
+          <div><b>64</b><span data-i18n="hm1">verified stories</span></div>
+          <div><b>19</b><span data-i18n="hm2">from Indonesia</span></div>
           <div><b>100%</b><span data-i18n="hm3">source-linked</span></div>
           <div><b>0</b><span data-i18n="hm4">accounts needed</span></div>
         </div>
@@ -489,7 +702,7 @@
           </div></div>
           <div class="principle"><span class="no">02</span><div>
             <h3 data-i18n="pr2h">Indonesia first, world included</h3>
-            <p data-i18n="pr2p">Ten of the first twenty-two stories are Indonesian: orangutans returning to Kalimantan's forest, students winning robotics medals, 2,018 schools earning environmental awards.</p>
+            <p data-i18n="pr2p">Nineteen of the sixty-four stories are Indonesian, and kindness leads: free cataract operations in Medan, prosthetic limbs fitted in Banjarnegara, clean water for 200 villagers in Margamulya.</p>
           </div></div>
           <div class="principle"><span class="no">03</span><div>
             <h3 data-i18n="pr3h">Open to everyone</h3>
@@ -524,10 +737,10 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="hand" data-i18n="feed_hand">the 22 Dec 2026 harvest</span>
+          <span class="hand" data-i18n="feed_hand">the 23 Dec 2026 harvest — kindness first</span>
           <h2 data-i18n="feed_h2">The feed. Nothing but good.</h2>
         </div>
-        <p data-i18n="feed_p">Snapshot curated 22 December 2026 from named publishers. Tap any card for the short version, or jump straight to the linked report and read it in full.</p>
+        <p data-i18n="feed_p">Snapshot curated 23 December 2026: 64 checked stories, 27 of them acts of human kindness. The twelve strongest picks stack below; the other 52 follow in themed stacks — scroll and each card flies away to reveal the next. Search or filter and every matching story lines up in the grid.</p>
       </div>
 
       <div class="feed-tools" role="region" aria-label="Feed filters">
@@ -553,6 +766,10 @@
         <span class="hand" data-i18n="feed_note">every card = one checked source</span>
       </div>
       <div class="stack" id="stack"></div>
+      <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path d="M0,30 C120,58 240,2 360,30 C480,58 600,2 720,30 C840,58 960,2 1080,30 C1200,58 1320,2 1440,30 L1440,56 L0,56 Z" fill="#f7c8d8"/><path d="M0,30 C120,58 240,2 360,30 C480,58 600,2 720,30 C840,58 960,2 1080,30 C1200,58 1320,2 1440,30" fill="none" stroke="#141210" stroke-width="3"/></svg></div>
+      <div class="grid-head" id="grid-head"></div>
+      <div id="decks"></div>
+      <div class="grid" id="grid"></div>
       <div class="empty" id="empty">
         <span class="hand" data-i18n="empty_hand">hmm, nothing here…</span>
         <p class="muted" data-i18n="empty_p">No story matches that combination yet. Try clearing the search or picking another region.</p>
@@ -569,7 +786,7 @@
           <span class="hand" data-i18n="how_hand">the machine behind the smile</span>
           <h2 data-i18n="how_h2">How new good news would be discovered.</h2>
         </div>
-        <p data-i18n="how_p">This page is a static snapshot curated on 22 December 2026 — it does not poll anything live. Below is the discovery pipeline designed for it: poll trusted publishers, score for genuine positivity, verify the named source, publish what passes. Press run for a simulation using this snapshot’s real counts.</p>
+        <p data-i18n="how_p">This page is a static snapshot curated on 23 December 2026 — it does not poll anything live. Below is the discovery pipeline designed for it: poll trusted publishers, score for genuine positivity, verify the named source, publish what passes. Press run for a simulation using this snapshot’s real counts.</p>
       </div>
 
       <div class="pipe-grid">
@@ -604,13 +821,13 @@
 
         <div class="pipe-side">
           <div class="console reveal" aria-live="polite">
-            <div class="dim" data-i18n="console_title">// discovery-engine — simulation on the 22 Dec 2026 snapshot</div>
+            <div class="dim" data-i18n="console_title">// discovery-engine — simulation on the 23 Dec 2026 snapshot</div>
             <div class="progress"><i id="pipe-bar"></i></div>
             <div id="console-log"><span class="dim" data-i18n="console_idle">idle — press “Run discovery simulation”</span></div>
           </div>
           <div class="registry reveal" id="sources">
             <h3 data-i18n="reg_h">Publishers in this snapshot</h3>
-            <p data-i18n="reg_p">Every publisher actually linked from the 22 cards above — this list is generated from the feed itself, so it can never drift from the stories. It doubles as the proposed registry the pipeline would poll.</p>
+            <p data-i18n="reg_p">Every publisher actually linked from the 64 cards above — this list is generated from the feed itself, so it can never drift from the stories. It doubles as the proposed registry the pipeline would poll.</p>
             <div class="reg-chips" id="reg-chips"></div>
           </div>
           <div class="code-card reveal">
@@ -636,13 +853,15 @@
   <section>
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><b>22</b><span data-i18n="st1">verified good-news stories in the first snapshot</span></div>
-        <div class="stat"><b>10 + 6 + 6</b><span data-i18n="st2">Indonesia, Southeast Asia, and the wider world</span></div>
+        <div class="stat"><b>64</b><span data-i18n="st1">verified good-news stories in this snapshot — 27 of them kindness</span></div>
+        <div class="stat"><b>19 + 16 + 29</b><span data-i18n="st2">Indonesia, Southeast Asia, and the wider world — by place of event</span></div>
         <div class="stat"><b>91</b><span data-i18n="st3">orangutans returned to the wild — and 8 babies born free</span></div>
         <div class="stat"><b>15M</b><span data-i18n="st4">lives saved by malaria efforts since 2000, per WHO</span></div>
       </div>
     </div>
   </section>
+
+  <div class="wrap"><div class="wave wave-solo" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path d="M0,30 C120,58 240,2 360,30 C480,58 600,2 720,30 C840,58 960,2 1080,30 C1200,58 1320,2 1440,30 L1440,56 L0,56 Z" fill="#bce6fa"/><path d="M0,30 C120,58 240,2 360,30 C480,58 600,2 720,30 C840,58 960,2 1080,30 C1200,58 1320,2 1440,30" fill="none" stroke="#141210" stroke-width="3"/></svg></div></div>
 
   <!-- FAQ -->
   <section id="faq">
@@ -659,9 +878,9 @@
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q2">Are these stories real?</span><span class="plus">+</span></button>
             <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a2">Yes. Every card is a real reported event and links to a named publisher — a UN agency, a zoo, a university, a government. Where an outlet carried another organisation’s report, the card names that origin in brackets. Tap “Read the source” on any card and check it yourself.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q3">How would new content be discovered?</span><span class="plus">+</span></button>
-            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a3">This page is a static snapshot curated on 22 December 2026, so nothing here polls live yet. The pipeline designed for it would poll a registry of trusted publishers on a schedule, score stories for genuine positivity, remove duplicates, verify the named source, and publish what passes. The simulation above walks those five steps using this snapshot’s real counts.</p></div></div></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a3">This page is a static snapshot curated on 23 December 2026, so nothing here polls live yet. The pipeline designed for it would poll a registry of trusted publishers on a schedule, score stories for genuine positivity, remove duplicates, verify the named source, and publish what passes. The simulation above walks those five steps using this snapshot’s real counts.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q4">Why so much Indonesia?</span><span class="plus">+</span></button>
-            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a4">Because good news is local first. Ten of the first twenty-two stories are Indonesian, six more are Southeast Asian (Bhutan counted with WHO’s Southeast Asia region), and six come from the wider world — so the feed feels like home and still shows the planet.</p></div></div></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a4">Because good news is local first. Nineteen of the sixty-four stories happened in Indonesia, sixteen elsewhere in Southeast Asia, and twenty-nine in the wider world. Regions follow the place of the event, not where the people came from — so the feed feels like home and still shows the planet.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q5">Is it open source?</span><span class="plus">+</span></button>
             <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a5">It is designed to be: the pipeline blueprint and registry format on this page are intended for release under the MIT licence once the public repository is published. Until that repository exists, treat the config above as a design, not a download.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q6">What is this page for?</span><span class="plus">+</span></button>
@@ -680,7 +899,7 @@
           <h2 data-i18n="cta_h2">End today on a good note.</h2>
         </div>
         <div>
-          <p data-i18n="cta_p">Twenty-two checked reasons to feel better about the world, each one a tap away from its named source. Share the feed with someone who has been doomscrolling.</p>
+          <p data-i18n="cta_p">Sixty-four checked reasons to feel better about the world, each one a tap away from its named source. Share the feed with someone who has been doomscrolling.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
             <a class="btn dark" href="#feed"><span data-i18n="cta_btn1">Read the feed</span><span class="arr">↑</span></a>
             <a class="btn ghost" href="https://poidh.xyz/base/bounty/1627" target="_blank" rel="noopener"><span data-i18n="cta_btn2">View the bounty</span><span class="arr">↗</span></a>
@@ -709,7 +928,7 @@
         <h4 data-i18n="foot_about">About</h4>
         <a href="https://poidh.xyz/base/bounty/1627" target="_blank" rel="noopener">poidh Base Bounty 1627 ↗</a>
         <a href="#how" data-i18n="foot_oss">Open-by-design pipeline</a>
-        <a href="#feed" data-i18n="foot_snapshot">Snapshot: 22 Dec 2026</a>
+        <a href="#feed" data-i18n="foot_snapshot">Snapshot: 23 Dec 2026</a>
       </div>
     </div>
     <div class="foot-big" aria-hidden="true">GOOD <em>NEWS</em> ONLY</div>
@@ -739,10 +958,10 @@
 <script>
 (function(){
 "use strict";
-var PALETTE=["#c4f041","#bce6fa","#aac2aa","#fa8e66","#f3bd77","#9ec3d5","#e0f661"];
+var PALETTE=["#c4f041","#bce6fa","#f7c8d8","#fa8e66","#f3bd77","#d9c7f0","#f9dc6b","#aac2aa","#9ec3d5","#e0f661","#ffd9c0","#bfe3c6"];
 var SHAPES=["","sh-circle","sh-half","sh-arch","sh-quarter","sh-tri","sh-diamond","sh-ring"];
 
-/* ---------------- stories (snapshot curated 22 Dec 2026) ---------------- */
+/* ---------------- stories (snapshot curated 23 Dec 2026; region = place of event) ---------------- */
 var STORIES=[
 {id:1,region:"id",cat:"community",color:"#bce6fa",d:20261220,dateEn:"20 Dec 2026",dateId:"20 Des 2026",placeEn:"Surabaya, Indonesia",placeId:"Surabaya, Indonesia",src:"Buddhistdoor Global",url:"https://www.buddhistdoor.net/news/young-buddhist-association-of-indonesia-hosts-life-release-event-in-surabaya/",
  tEn:"Hundreds release rescued animals back to the mangroves",tId:"Ratusan orang melepas hewan hasil penyelamatan ke mangrove",
@@ -764,7 +983,7 @@ var STORIES=[
  tEn:"Surabaya: 35 green schools and three climate villages",tId:"Surabaya: 35 Adiwiyata dan tiga ProKlim",
  xEn:"Thirty-five Surabaya schools earned Adiwiyata awards and the city's climate villages took home Lestari and Utama trophies.",
  xId:"Tiga puluh lima sekolah Surabaya meraih Adiwiyata dan kampung iklimnya membawa pulang trofi Lestari dan Utama."},
-{id:6,region:"id",cat:"innovation",color:"#fa8e66",d:20261213,dateEn:"12–13 Dec 2026",dateId:"12–13 Des 2026",placeEn:"Shenzhen, China",placeId:"Shenzhen, Tiongkok",src:"THE S MEDIA",url:"https://thesmedia.id/posts/iyrc-2026%3A-5-indonesian-students-win-14-medals-in-china-",
+{id:6,region:"world",cat:"innovation",color:"#fa8e66",d:20261213,dateEn:"12–13 Dec 2026",dateId:"12–13 Des 2026",placeEn:"Shenzhen, China",placeId:"Shenzhen, Tiongkok",src:"THE S MEDIA",url:"https://thesmedia.id/posts/iyrc-2026%3A-5-indonesian-students-win-14-medals-in-china-",
  tEn:"Five Indonesian students, 14 robotics medals in China",tId:"Lima siswa Indonesia, 14 medali robotik di Tiongkok",
  xEn:"Students from Kupang, Tidore, Central Buton and East Tanjung Jabung won 2 gold, 7 silver and 5 bronze medals at IYRC Shenzhen.",
  xId:"Siswa dari Kupang, Tidore, Buton Tengah, dan Tanjung Jabung Timur meraih 2 emas, 7 perak, dan 5 perunggu di IYRC Shenzhen."},
@@ -776,11 +995,11 @@ var STORIES=[
  tEn:"ITB sweeps first and second at OlympiAR 2026",tId:"ITB menyapu dua teratas OlympiAR 2026",
  xEn:"ITB's reserve team won OlympiAR 2026 against 209 other teams from 45 universities — and their teammates took second place too.",
  xId:"Tim cadangan ITB menjadi juara OlympiAR 2026 mengalahkan 209 tim lain dari 45 universitas, dan rekan setimnya meraih posisi kedua."},
-{id:9,region:"id",cat:"wildlife",color:"#f3bd77",d:20261204,dateEn:"4 Dec 2026",dateId:"4 Des 2026",placeEn:"Bali & Chester, England",placeId:"Bali dan Chester, Inggris",src:"Chester Zoo",url:"https://www.chesterzoo.org/news/critically-endangered-bali-myna-fledges-at-chester-zoo-for-first-time-in-a-decade",
+{id:9,region:"world",cat:"wildlife",color:"#f3bd77",d:20261204,dateEn:"4 Dec 2026",dateId:"4 Des 2026",placeEn:"Chester, England",placeId:"Chester, Inggris",src:"Chester Zoo",url:"https://www.chesterzoo.org/news/critically-endangered-bali-myna-fledges-at-chester-zoo-for-first-time-in-a-decade",
  tEn:"A Bali myna fledges for the first time in a decade",tId:"Anak jalak Bali pertama terbang dari sarang dalam satu dekade",
  xEn:"A critically endangered Bali myna fledged at Chester Zoo, while Bali's wild population has climbed from about 50 to about 600.",
  xId:"Anak jalak Bali yang terancam kritis terbang dari sarangnya di Chester Zoo, sementara populasi liar di Bali naik dari sekitar 50 menjadi sekitar 600."},
-{id:10,region:"id",cat:"innovation",color:"#aac2aa",d:20261210,dateEn:"Dec 2026",dateId:"Des 2026",placeEn:"Southeast Asia",placeId:"Asia Tenggara",src:"Samsung Newsroom",url:"https://news.samsung.com/sg/solve-for-tomorrow-2026-youth-innovations-southeast-asia-oceania",
+{id:10,region:"sea",cat:"innovation",color:"#aac2aa",d:20261210,dateEn:"Dec 2026",dateId:"Des 2026",placeEn:"Southeast Asia",placeId:"Asia Tenggara",src:"Samsung Newsroom",url:"https://news.samsung.com/sg/solve-for-tomorrow-2026-youth-innovations-southeast-asia-oceania",
  tEn:"Indonesian teens win with a moss wall that cleans the air",tId:"Remaja Indonesia menang dengan dinding lumut penyaring udara",
  xEn:"Team BryotechAlpha won Solve for Tomorrow among 9,700 regional entrants with AeroSpora, a living moss wall that filters air.",
  xId:"Tim BryotechAlpha memenangkan Solve for Tomorrow di antara 9.700 peserta kawasan dengan AeroSpora, dinding lumut hidup penyaring udara."},
@@ -797,10 +1016,10 @@ var STORIES=[
  xEn:"Thirteen former egg collectors patrol the Kemaman River at night and have released more than 8,200 hatchlings since 2011.",
  xId:"Tiga belas mantan pengumpul telur berpatroli malam di Sungai Kemaman dan telah melepas lebih dari 8.200 anak tuntung sejak 2011."},
 {id:14,region:"sea",cat:"environment",color:"#aac2aa",d:20261216,dateEn:"16 Dec 2026",dateId:"16 Des 2026",placeEn:"Ba River basin, Vietnam",placeId:"Lembah Sungai Ba, Vietnam",src:"UNDP Vietnam",url:"https://www.undp.org/vietnam/press-releases/launch-project-sustainable-management-forests-and-forest-lands-ba-river-basin-landscape",
- tEn:"71,106 hectares of Vietnam forest get real protection",tId:"71.106 hektare hutan Vietnam mendapat perlindungan nyata",
- xEn:"A UNDP and government project will improve management of 71,106 hectares of protected land and restore 500 hectares of forest.",
- xId:"Proyek UNDP dan pemerintah Vietnam memperbaiki pengelolaan 71.106 hektare kawasan lindung dan memulihkan 500 hektare hutan."},
-{id:15,region:"sea",cat:"health",color:"#e0f661",d:20261216,dateEn:"16 Dec 2026",dateId:"16 Des 2026",placeEn:"Bhutan",placeId:"Bhutan",src:"UN News",url:"https://news.un.org/en/story/2026/12/1169011",
+ tEn:"A project to protect 71,106 hectares in Vietnam's Ba River basin",tId:"Proyek untuk melindungi 71.106 hektare di lembah Sungai Ba, Vietnam",
+ xEn:"Launched on 16 December 2026, a UNDP and government project aims during 2026–2030 to improve management of 71,106 hectares of protected land and restore 500 hectares of forest.",
+ xId:"Diluncurkan pada 16 Desember 2026, proyek UNDP dan pemerintah Vietnam akan memperbaiki pengelolaan 71.106 hektare kawasan lindung dan memulihkan 500 hektare hutan selama 2026–2030."},
+{id:15,region:"world",cat:"health",color:"#e0f661",d:20261216,dateEn:"16 Dec 2026",dateId:"16 Des 2026",placeEn:"Bhutan",placeId:"Bhutan",src:"UN News",url:"https://news.un.org/en/story/2026/12/1169011",
  tEn:"Bhutan is officially malaria-free",tId:"Bhutan resmi bebas malaria",
  xEn:"WHO has certified Bhutan malaria-free — only the fourth country in WHO's Southeast Asia region to reach the milestone.",
  xId:"WHO mensertifikasi Bhutan bebas malaria, negara keempat di kawasan Asia Tenggara WHO yang mencapainya."},
@@ -821,9 +1040,9 @@ var STORIES=[
  xEn:"Patients with inherited LCA1 blindness kept roughly 100-times better dim-light vision three years after a single injection.",
  xId:"Pasien kebutaan bawaan LCA1 mempertahankan penglihatan cahaya redup rata-rata 100 kali lebih baik tiga tahun setelah satu suntikan."},
 {id:20,region:"world",cat:"health",color:"#fa8e66",d:20261212,dateEn:"12 Dec 2026",dateId:"12 Des 2026",placeEn:"France & Europe",placeId:"Prancis dan Eropa",src:"EU Health Wire (Inserm)",url:"https://euhealthwire.com/article/subretinal-implant-partially-restores-vision-in-amd-patients",
- tEn:"A retinal implant helps blind patients read again",tId:"Implan retina membantu pasien membaca lagi",
- xEn:"The Prima system restored letter-reading ability in more than 80 percent of AMD participants in a European clinical trial.",
- xId:"Sistem Prima memulihkan kemampuan membaca huruf pada lebih dari 80 persen peserta AMD dalam uji klinis Eropa."},
+ tEn:"Retinal implant: 81% of 32 trial finishers read letters again",tId:"Implan retina: 81 persen dari 32 peserta yang menyelesaikan uji membaca huruf lagi",
+ xEn:"In a European trial of the Prima system, 81 percent of the 32 participants who completed the study regained the ability to read letters.",
+ xId:"Dalam uji Eropa sistem Prima, 81 persen dari 32 peserta yang menyelesaikan uji kembali mampu membaca huruf."},
 {id:21,region:"world",cat:"health",color:"#e0f661",d:20261209,dateEn:"Dec 2026",dateId:"Des 2026",placeEn:"Worldwide",placeId:"Seluruh dunia",src:"UN News",url:"https://news.un.org/en/story/2026/12/1168965",
  tEn:"Malaria efforts have saved 15 million lives",tId:"Upaya malaria menyelamatkan 15 juta jiwa",
  xEn:"WHO estimates global efforts since 2000 have prevented 2.5 billion cases and saved 15 million lives, with vaccines now in 25 countries.",
@@ -831,9 +1050,53 @@ var STORIES=[
 {id:22,region:"sea",cat:"wildlife",color:"#aac2aa",d:20261130,dateEn:"Nov 2026",dateId:"Nov 2026",placeEn:"Salak Phra, Thailand",placeId:"Salak Phra, Thailand",src:"Humanitarian Explorer (Mongabay)",url:"https://humanitarianexplorer.org/stories/tigers-cubs-return-salak-phra-thailand-sanctuary-2026-11-30",
  tEn:"Five tigers return to Thailand's oldest sanctuary",tId:"Lima harimau kembali ke suaka tertua Thailand",
  xEn:"Camera traps recorded five tigers, including two cubs, in Salak Phra after prey populations were restored since 2011.",
- xId:"Kamera jebak merekam lima harimau termasuk dua anak di Salak Phra setelah mangsa dipulihkan sejak 2011."}
+ xId:"Kamera jebak merekam lima harimau termasuk dua anak di Salak Phra setelah mangsa dipulihkan sejak 2011."},
+{"id": 23, "region": "id", "cat": "kindness", "color": "#f7c8d8", "d": 20261221, "dateEn": "21 Dec 2026", "dateId": "21 Des 2026", "placeEn": "Tasikmalaya, Indonesia", "placeId": "Tasikmalaya, Indonesia", "src": "TerasJabar.id", "url": "https://www.terasjabar.id/tasik-berjamaah-terobos-longsor-untuk-serahkan-bantuan-ke-jati-waras-dan-culamega/", "tEn": "Volunteers cross a landslide to deliver food parcels", "tId": "Relawan Tasik Berjamaah menembus longsor membawa sembako", "xEn": "The Tasik Berjamaah community delivered staple-food parcels and boxed meals straight to landslide-hit residents in Jatiwaras and Culamega, using two off-road vehicles to cross the difficult route.", "xId": "Komunitas Tasik Berjamaah menyalurkan santunan sembako dan nasi kotak langsung kepada warga terdampak longsor di Jatiwaras dan Culamega, dibantu dua armada mobil offroad menembus jalur sulit."},
+{"id": 24, "region": "id", "cat": "kindness", "color": "#c4f041", "d": 20261205, "dateEn": "5 Dec 2026", "dateId": "5 Des 2026", "placeEn": "North Jakarta, Indonesia", "placeId": "Jakarta Utara, Indonesia", "src": "Forum Zakat (Bakrie Amanah)", "url": "https://forumzakat.org/bakrie-amanah-sajikan-makanan-bergizi-bagi-150-warga-kampung-pemulung-ancol/", "tEn": "150 scavenger-village residents share a nutritious buffet", "tId": "150 warga Kampung Pemulung Ancol makan bergizi prasmanan", "xEn": "Bakrie Amanah served a nutritious buffet meal to 150 scavengers, homeless people and casual workers, with biscuits and milk for the children.", "xId": "Bakrie Amanah menyajikan makanan bergizi prasmanan kepada 150 pemulung, tunawisma, dan pekerja serabutan, ditambah biskuit dan susu untuk anak-anak."},
+{"id": 25, "region": "id", "cat": "kindness", "color": "#bce6fa", "d": 20261212, "dateEn": "11–12 Dec 2026", "dateId": "11–12 Des 2026", "placeEn": "Merauke, Indonesia", "placeId": "Merauke, Indonesia", "src": "Relawan Nusantara", "url": "https://relawannusantara.org/en/supplementary-food-packages-children-merauke/", "tEn": "200 milk-and-biscuit packs for children in Merauke", "tId": "200 paket susu dan biskuit untuk anak-anak Merauke", "xEn": "Relawan Nusantara handed out 200 supplementary food packs of milk and biscuits to children at two learning centres in Merauke, South Papua.", "xId": "Relawan Nusantara membagikan 200 paket makanan tambahan susu dan biskuit kepada anak-anak di dua tempat belajar di Merauke, Papua Selatan."},
+{"id": 26, "region": "id", "cat": "kindness", "color": "#f3bd77", "d": 20261203, "dateEn": "3 Dec 2026", "dateId": "3 Des 2026", "placeEn": "Jakarta, Indonesia", "placeId": "Jakarta, Indonesia", "src": "IPDN Kampus Jakarta", "url": "https://jakarta.ipdn.ac.id/berita/ipdn-kampus-jakarta-gelar-aksi-donor-darah-dalam-rangka-hut-dharma-wanita-persatuan-ipdn", "tEn": "112 people donate blood at IPDN Jakarta", "tId": "112 orang mendonorkan darah di IPDN Jakarta", "xEn": "Of 170 registrants, 112 cadets, staff and academics qualified and donated blood with the Jakarta Red Cross — 112 bags collected.", "xId": "Dari 170 pendaftar, 112 praja, pegawai, dan sivitas akademika memenuhi syarat dan mendonorkan darah bersama UDD PMI DKI Jakarta, terkumpul 112 kantong."},
+{"id": 27, "region": "id", "cat": "kindness", "color": "#d9c7f0", "d": 20261127, "dateEn": "23–27 Nov 2026", "dateId": "23–27 Nov 2026", "placeEn": "Central Java, Indonesia", "placeId": "Jawa Tengah, Indonesia", "src": "Inisiatif Zakat Indonesia", "url": "https://izi.or.id/izi-jawa-tengah-kembali-salurkan-beasiswa-yatim-tahfidz-jangkau-88-anak-di-68-pondok-pesantren/", "tEn": "Scholarships for 88 orphaned Qur'an memorizers", "tId": "Beasiswa untuk 88 anak yatim penghafal Al-Qur'an", "xEn": "IZI Central Java awarded Yatim Tahfidz scholarships to 88 orphaned children across 68 Islamic boarding schools and schools; 32 received theirs in person in Semarang.", "xId": "IZI Jawa Tengah menyalurkan Beasiswa Yatim Tahfidz kepada 88 anak yatim di 68 pondok pesantren dan sekolah; 32 menerima langsung di Semarang, sisanya melalui transfer."},
+{"id": 28, "region": "id", "cat": "kindness", "color": "#fa8e66", "d": 20261206, "dateEn": "5–6 Dec 2026", "dateId": "5–6 Des 2026", "placeEn": "Medan, Indonesia", "placeId": "Medan, Indonesia", "src": "Yayasan Buddha Tzu Chi Indonesia", "url": "https://www.tzuchi.or.id/read-berita/dari-kesembuhan-menjadi-kepedulian-di-balik-operasi-katarak-tzu-chi-medan/14021", "tEn": "Free cataract operations treat 135 patients in Medan", "tId": "Operasi katarak gratis menangani 135 pasien di Medan", "xEn": "Forty-two Tzu Chi Medan volunteers accompanied free cataract surgery for 135 patients by 14 eye specialists; one 68-year-old patient reported seeing clearly again.", "xId": "42 relawan Yayasan Buddha Tzu Chi Medan mendampingi operasi katarak gratis yang menangani 135 pasien oleh 14 dokter spesialis mata; pasien berusia 68 tahun yang dikutip melaporkan penglihatannya kembali jelas."},
+{"id": 29, "region": "id", "cat": "kindness", "color": "#f9dc6b", "d": 20261207, "dateEn": "7 Dec 2026", "dateId": "7 Des 2026", "placeEn": "Banjarnegara, Indonesia", "placeId": "Banjarnegara, Indonesia", "src": "Pemerintah Kabupaten Banjarnegara", "url": "https://banjarnegarakab.go.id/2026/12/07/15-penyandang-disabilitas-di-banjarnegara-terima-bantuan-kaki-dan-tangan-palsu-pada-peringatan-hdi-2026/", "tEn": "15 people receive prosthetic legs and arms, fitted on the spot", "tId": "15 penyandang disabilitas menerima kaki dan tangan palsu", "xEn": "Fifteen people with disabilities received 16 prosthetic legs and arms that had been measured and moulded beforehand, then fitted immediately so they could be used straight away.", "xId": "15 penyandang disabilitas menerima 16 unit kaki dan tangan palsu yang diukur dan dicetak sebelumnya, lalu dipasang langsung agar segera dapat dipakai beraktivitas."},
+{"id": 30, "region": "id", "cat": "kindness", "color": "#aac2aa", "d": 20261214, "dateEn": "14 Dec 2026", "dateId": "14 Des 2026", "placeEn": "Tangerang, Indonesia", "placeId": "Tangerang, Indonesia", "src": "Mandiri Amal Insani", "url": "https://mandiriamalinsani.or.id/200-warga-desa-margamulya-kini-miliki-akses-air-bersih-berkat-kolaborasi-bank-indonesia-provinsi-banten-dan-mandiri-amal-insani/", "tEn": "A drilled well brings clean water to 200 Margamulya villagers", "tId": "Sumur bor memberi air bersih bagi 200 warga Margamulya", "xEn": "Bank Indonesia Banten and Mandiri Amal Insani inaugurated a well drilled more than 85 metres deep, with washing facilities, for 200 residents of Margamulya village.", "xId": "Bank Indonesia Banten dan Mandiri Amal Insani meresmikan sumur bor sedalam lebih dari 85 meter beserta sarana MCK untuk 200 warga Desa Margamulya."},
+{"id": 31, "region": "id", "cat": "wildlife", "color": "#ffd9c0", "d": 20261210, "dateEn": "10 Dec 2026", "dateId": "10 Des 2026", "placeEn": "Pasuruan, Indonesia", "placeId": "Pasuruan, Indonesia", "src": "Badan Karantina Indonesia", "url": "https://Karantinaindonesia.go.id/berita/sebanyak-420-burung-kembali-ke-alam-karantina-jatim-lepasliarkan-satwa-di-twa-tretes", "tEn": "420 birds released back into the wild at Tretes", "tId": "420 burung dilepasliarkan kembali ke alam di Tretes", "xEn": "The East Java Quarantine Office released 420 birds, including five protected greater green leafbirds, at Tretes Nature Tourism Park.", "xId": "Balai Karantina Jawa Timur melepasliarkan 420 burung, termasuk lima cica daun besar yang dilindungi, di Taman Wisata Alam Tretes."},
+{"id": 32, "region": "id", "cat": "environment", "color": "#9ec3d5", "d": 20261219, "dateEn": "19 Dec 2026", "dateId": "19 Des 2026", "placeEn": "Indramayu, Indonesia", "placeId": "Indramayu, Indonesia", "src": "DLH Kabupaten Indramayu", "url": "https://dlh.indramayukab.go.id/lindungi-pesisir-dari-abrasi-dan-jaga-ekosistem-laut-kementerian-lingkungan-hidup-dan-pemerintah-kabupaten-indramayu-berkolaborasi-dengan-pt-freeport-indonesia-gelar-gerakan-aksi-tobat-ekolo/", "tEn": "About 1,500 people plant 7,500 mangrove seedlings", "tId": "Sekitar 1.500 peserta menanam 7.500 bibit mangrove", "xEn": "Around 1,500 participants planted 7,500 mangrove seedlings across an initial three hectares at Tanjakan Beach and cleaned the shore; the wider 63-hectare figure remains a target.", "xId": "Sekitar 1.500 peserta menanam 7.500 bibit mangrove pada tahap awal seluas tiga hektare di Pantai Tanjakan sekaligus membersihkan pantai; angka 63 hektare yang lebih luas masih berupa target."},
+{"id": 33, "region": "id", "cat": "education", "color": "#e0f661", "d": 20261110, "dateEn": "8–10 Nov 2026", "dateId": "8–10 Nov 2026", "placeEn": "Yogyakarta, Indonesia", "placeId": "Yogyakarta, Indonesia", "src": "MAN Insan Cendekia Kota Palu", "url": "https://manickotapalu.sch.id/gemilang-di-kancah-internasional-empat-siswa-man-ic-kota-palu-raih-medali-emas-di-ajang-inysia-2026-ugm", "tEn": "Four Palu students win gold in Yogyakarta", "tId": "Empat siswa MAN IC Palu meraih medali emas di Yogyakarta", "xEn": "Four students from MAN Insan Cendekia Palu won gold at the International Young Scientists and Inventors Award at Gadjah Mada University, contested by participants from six countries.", "xId": "Empat siswa MAN Insan Cendekia Kota Palu meraih medali emas International Young Scientists and Inventors Award di Universitas Gadjah Mada, yang diikuti peserta dari enam negara."},
+{"id": 34, "region": "id", "cat": "innovation", "color": "#bfe3c6", "d": 20261119, "dateEn": "19 Nov 2026", "dateId": "19 Nov 2026", "placeEn": "Depok & Morotai, Indonesia", "placeId": "Depok dan Morotai, Indonesia", "src": "FMIPA Universitas Indonesia", "url": "https://biologi.sci-ui.id/mahasiswa-fmipa-ui-raih-peringkat-2-rgpd-challenge-big-bhumireka-2026-melalui-inovasi-pantulaut/", "tEn": "UI students' PANTULAUT prototype takes second place", "tId": "PANTULAUT mahasiswa UI peringkat dua, diuji di Morotai", "xEn": "A University of Indonesia team placed second in the geospatial prototype challenge; in early testing on Morotai Island, PANTULAUT turned 227 water-level records into 3,338 estimates with lower error than the comparison method.", "xId": "Tim Universitas Indonesia peringkat dua pada tantangan prototipe geospasial; pada pengujian awal di Pulau Morotai, PANTULAUT mengolah 227 data muka air menjadi 3.338 estimasi dengan galat lebih rendah dari metode pembanding."},
+{"id": 35, "region": "sea", "cat": "kindness", "color": "#f7c8d8", "d": 20261202, "dateEn": "2 Dec 2026", "dateId": "2 Des 2026", "placeEn": "Da Nang, Vietnam", "placeId": "Da Nang, Vietnam", "src": "People (New York Times)", "url": "https://people.com/man-accidentally-drives-onto-train-tracks-before-being-rescued-by-friend-12339160", "tEn": "Pulled from the tracks seconds before the train — by an old friend", "tId": "Ditarik dari rel sesaat sebelum kereta lewat, ternyata sahabat lama", "xEn": "Than Nhon pulled an unconscious Nguyen Dinh Dinh off the tracks moments before a 12-carriage train passed, then realised the man he had saved was his old friend.", "xId": "Than Nhon menarik Nguyen Dinh Dinh yang tidak sadarkan diri dari rel sesaat sebelum kereta 12 gerbong melintas, lalu menyadari orang yang diselamatkannya adalah sahabat lamanya."},
+{"id": 36, "region": "sea", "cat": "kindness", "color": "#c4f041", "d": 20261208, "dateEn": "8 Dec 2026", "dateId": "8 Des 2026", "placeEn": "Pursat, Cambodia", "placeId": "Pursat, Kamboja", "src": "The Better Cambodia (AKP)", "url": "https://thebettercambodia.com/prey-andong-village-pursat-declared-mine-free-india", "tEn": "Prey Andong declared mine-free; land returns to 272 families", "tId": "Desa Prey Andong bebas ranjau, lahan kembali ke 272 keluarga", "xEn": "Some 199,668 square metres of cleared land were handed back for safe use by about 1,019 residents — 272 families — in Prey Andong village.", "xId": "Lahan seluas 199.668 meter persegi yang telah bersih dari ranjau diserahkan untuk penggunaan aman bagi sekitar 1.019 warga atau 272 keluarga di Desa Prey Andong."},
+{"id": 37, "region": "sea", "cat": "kindness", "color": "#bce6fa", "d": 20261212, "dateEn": "9–12 Dec 2026", "dateId": "9–12 Des 2026", "placeEn": "Savannakhet, Laos", "placeId": "Savannakhet, Laos", "src": "World Culture Festival Vietnam", "url": "https://worldculturefestival.vn/en/da-nang-kham-benh-mien-phi-cho-hon-700-luot-nguoi-dan-lao", "tEn": "Da Nang medics examine 708 Lao residents for free", "tId": "Tim Da Nang memeriksa gratis 708 warga Laos", "xEn": "Nearly 20 medical workers from Da Nang gave free examinations, consultations and medicine to 708 people in Savannakhet, while volunteers handed out more than 700 aid packs and free meals.", "xId": "Hampir 20 tenaga medis dari Da Nang memberi pemeriksaan, konsultasi, dan obat gratis kepada 708 warga di Savannakhet, sementara relawan membagikan lebih dari 700 paket bantuan dan makanan gratis."},
+{"id": 38, "region": "sea", "cat": "kindness", "color": "#f3bd77", "d": 20261128, "dateEn": "28 Nov 2026", "dateId": "28 Nov 2026", "placeEn": "Kuala Selangor, Malaysia", "placeId": "Kuala Selangor, Malaysia", "src": "Media Selangor", "url": "https://mediaselangor.com/en/2026/11/409764", "tEn": "About 400 officers and volunteers clean flood-hit homes", "tId": "Sekitar 400 petugas dan relawan membersihkan rumah banjir", "xEn": "Officers and volunteers cleaned three flood-hit areas of Kuala Selangor, prioritising older and disabled residents — including a home that had been submerged for 23 days.", "xId": "Petugas dan relawan membersihkan tiga kawasan terdampak banjir di Kuala Selangor dengan memprioritaskan lansia dan penyandang disabilitas, termasuk rumah yang terendam selama 23 hari."},
+{"id": 39, "region": "sea", "cat": "kindness", "color": "#d9c7f0", "d": 20261222, "dateEn": "22 Dec 2026", "dateId": "22 Des 2026", "placeEn": "Quezon City, Philippines", "placeId": "Quezon City, Filipina", "src": "Philippine News Agency", "url": "https://www.facebook.com/pnagovph/posts/pfbid0jRrFB9Ye1286nr2RKMDbjs4CmaF9nxYZVJFwBZVQWqZcq2PqsKaax1WUw1dEAPwKl", "tEn": "50,000 Christmas bread rolls shared in Quezon City", "tId": "Pembagian 50.000 potong roti Natal di Quezon City", "xEn": "The Filipino Chinese Bakery Association gave away 50,000 bread rolls to the public outside Kamuning Bakery Cafe.", "xId": "Filipino Chinese Bakery Association membagikan 50.000 potong roti kepada masyarakat di luar Kamuning Bakery Cafe."},
+{"id": 40, "region": "sea", "cat": "kindness", "color": "#fa8e66", "d": 20261214, "dateEn": "14 Dec 2026 profile", "dateId": "Profil 14 Des 2026", "placeEn": "Singapore", "placeId": "Singapura", "src": "ANZA", "url": "https://anza.org.sg/2026/12/14/goodwill-to-all-krsnas-free-meals", "tEn": "A volunteer kitchen serves 5,000+ free meals every day", "tId": "Dapur relawan Singapura menyajikan 5.000+ makanan gratis per hari", "xEn": "Volunteer-run Krsna's Free Meals in Little India serves more than 5,000 fresh vegetarian meals daily and turns away no one who cannot pay.", "xId": "Krsna's Free Meals yang dijalankan relawan di Little India menyajikan lebih dari 5.000 makanan vegetarian segar setiap hari dan tidak menolak siapa pun yang tidak mampu membayar."},
+{"id": 41, "region": "sea", "cat": "wildlife", "color": "#f9dc6b", "d": 20261207, "dateEn": "7 Dec 2026", "dateId": "7 Des 2026", "placeEn": "Bueng Kan, Thailand", "placeId": "Bueng Kan, Thailand", "src": "Lanta News (Khaosod)", "url": "https://lanta.news/articles/minister-praises-rangers-for-rescuing-baby-elephant-in-bueng-kan", "tEn": "Rangers keep watch all night, free a baby elephant from the rocks", "tId": "Penjaga hutan berjaga semalaman dan membebaskan anak gajah", "xEn": "After watching the herd overnight, rangers found a year-old female calf wedged in a 1.2-metre rock crevice, freed her in about 30 minutes, and returned her to her mother and herd.", "xId": "Setelah memantau kawanan semalaman, penjaga menemukan anak gajah betina berusia sekitar satu tahun terjepit di celah batu selebar 1,2 meter, membebaskannya dalam waktu sekitar 30 menit, dan mengembalikannya kepada induk dan kawanannya."},
+{"id": 42, "region": "sea", "cat": "wildlife", "color": "#aac2aa", "d": 20261105, "dateEn": "5 Nov 2026", "dateId": "5 Nov 2026", "placeEn": "Cat Tien, Vietnam", "placeId": "Cat Tien, Vietnam", "src": "Saigon Zoo & Botanical Gardens", "url": "https://www.facebook.com/thaocamviensaigon.official/posts/pfbid022QLaFSZWJsC5Yz3uGapikDjY1EQnkRjw96wx25SXfr7B4xyXoSp4cuRnqG21YQql", "tEn": "Six hog deer released back into Cat Tien forest", "tId": "Enam rusa hog dilepasliarkan ke hutan Cat Tien", "xEn": "Saigon Zoo announced the release of six rare hog deer into Cat Tien National Park forest, after keeping more than 170 of the species in captivity.", "xId": "Kebun Binatang Saigon mengumumkan pelepasan enam rusa hog langka ke hutan Taman Nasional Cat Tien, setelah mempertahankan lebih dari 170 individu spesies itu di penangkaran."},
+{"id": 43, "region": "sea", "cat": "environment", "color": "#ffd9c0", "d": 20261204, "dateEn": "4 Dec 2026", "dateId": "4 Des 2026", "placeEn": "Palawan, Philippines", "placeId": "Palawan, Filipina", "src": "Malampaya Foundation", "url": "https://www.malampayafoundation.org/news/mfi-conservation-partner-sites-win-champion-and-second-place-at-the-2026-palawan-pearl-awards", "tEn": "Bulalacao marine sanctuary wins Palawan PEARL champion", "tId": "Kawasan perlindungan laut Bulalacao juara Palawan PEARL", "xEn": "The Bulalacao Marine Protected Area in Coron took first place and four special awards at the 2026 Palawan PEARL Awards, with Pical in Linapacan second.", "xId": "Kawasan Perlindungan Laut Bulalacao di Coron meraih juara pertama dan empat penghargaan khusus pada Palawan PEARL Awards 2026, sedangkan Pical di Linapacan meraih juara kedua."},
+{"id": 44, "region": "sea", "cat": "environment", "color": "#9ec3d5", "d": 20261207, "dateEn": "7 Dec 2026", "dateId": "7 Des 2026", "placeEn": "Champasak, Laos", "placeId": "Champasak, Laos", "src": "pv magazine (Lao News Agency)", "url": "https://www.pv-magazine.com/2026/12/09/laos-starts-exports-from-181-mw-solar-project-to-cambodia/", "tEn": "Laos starts supplying 100 MWac of solar power to Cambodia", "tId": "Laos mulai memasok listrik surya 100 MWac ke Kamboja", "xEn": "The first phase of the Phonsa-at plant in Champasak has begun supplying 100 MWac of solar electricity to Cambodia, backed by a 22.5 MWh battery.", "xId": "Fase pertama pembangkit Phonsa-at di Champasak mulai memasok listrik surya 100 MWac ke Kamboja, didukung baterai 22,5 MWh."},
+{"id": 45, "region": "world", "cat": "kindness", "color": "#e0f661", "d": 20261204, "dateEn": "4 Dec 2026", "dateId": "4 Des 2026", "placeEn": "Russellville, Kentucky, USA", "placeId": "Russellville, Kentucky, AS", "src": "WVLT (WBKO/Gray News)", "url": "https://www.wvlt.tv/2026/12/18/just-doing-right-thing-inmates-describe-rescuing-family-burning-home/", "tEn": "Three inmates run into a burning house, save two children and their grandmother", "tId": "Tiga narapidana menyelamatkan dua anak dan nenek dari rumah terbakar", "xEn": "Three Logan County inmates on their way to recycling-program work entered a burning house, brought out two children and an older woman, and gave the children their own jackets. No one was hurt.", "xId": "Tiga narapidana Logan County yang menuju kerja program daur ulang masuk ke rumah yang terbakar, mengeluarkan dua anak dan seorang perempuan lanjut usia, lalu memberikan jaket mereka kepada anak-anak itu. Tidak ada yang terluka."},
+{"id": 46, "region": "world", "cat": "kindness", "color": "#bfe3c6", "d": 20261111, "dateEn": "10–11 Nov 2026", "dateId": "10–11 Nov 2026", "placeEn": "North Sea to Peterhead, Scotland", "placeId": "Laut Utara ke Peterhead, Skotlandia", "src": "RNLI", "url": "https://rnli.org/news-and-media/2026/november/12/peterhead-rnli-crew-spend-22-hours-at-sea-in-one-of-their-longest-rescues", "tEn": "Lifeboat volunteers spend 22 hours at sea to bring a lone sailor home", "tId": "Relawan sekoci 22 jam di laut membawa pulang pelayar tunggal", "xEn": "Seven RNLI Peterhead volunteers sailed about 105 nautical miles, found an 11-metre yacht in difficulty from Norway, and towed it roughly 90 nautical miles to safety — about 22 hours in all.", "xId": "Tujuh relawan RNLI Peterhead berlayar sekitar 105 mil laut, menemukan yacht 11 meter dari Norwegia yang kesulitan, dan menariknya sekitar 90 mil laut hingga aman, seluruhnya kurang lebih 22 jam."},
+{"id": 47, "region": "world", "cat": "kindness", "color": "#f7c8d8", "d": 20261215, "dateEn": "Reported 15 Dec 2026", "dateId": "Dilaporkan 15 Des 2026", "placeEn": "Summerville, Georgia, USA", "placeId": "Summerville, Georgia, AS", "src": "Good News Network (11Alive)", "url": "https://www.goodnewsnetwork.org/teen-make-a-wish-feeds-homeless-gofundme/", "tEn": "A teen cancer survivor uses his wish to feed 300+ people", "tId": "Remaja penyintas kanker memberi makan lebih dari 300 orang", "xEn": "Jude Baker, 14, finished chemotherapy for Ewing sarcoma and used his Make-A-Wish Georgia wish for hot meals, supply backpacks and sleeping bags for more than 300 homeless people — refusing to eat before everyone was served.", "xId": "Jude Baker, 14 tahun, selesai menjalani kemoterapi sarkoma Ewing dan memakai permintaan Make-A-Wish Georgia untuk makanan panas, ransel perlengkapan, dan kantong tidur bagi lebih dari 300 orang tunawisma; ia menolak makan sebelum semua orang terlayani."},
+{"id": 48, "region": "world", "cat": "kindness", "color": "#c4f041", "d": 20261121, "dateEn": "21 Nov 2026", "dateId": "21 Nov 2026", "placeEn": "Ogden, Utah, USA", "placeId": "Ogden, Utah, AS", "src": "Good News Network (KSL)", "url": "https://www.goodnewsnetwork.org/utah-fifth-graders-hot-chocolate-stand-teacher/", "tEn": "Three fifth-graders sell hot chocolate, raise $4,500+ for their teacher", "tId": "Tiga murid menjual cokelat panas, terkumpul 4.500+ dolar untuk guru", "xEn": "Three Polk Elementary pupils hoped for $500–700; in two hours they sold more than 12 gallons of hot chocolate and raised over $4,500 for their teacher's family while her husband undergoes brain-cancer treatment.", "xId": "Tiga murid Polk Elementary berharap mengumpulkan 500–700 dolar; dalam dua jam mereka menjual lebih dari 12 galon cokelat panas dan mengumpulkan lebih dari 4.500 dolar untuk keluarga guru mereka yang suaminya menjalani pengobatan kanker otak."},
+{"id": 49, "region": "world", "cat": "kindness", "color": "#bce6fa", "d": 20261221, "dateEn": "Reported 21 Dec 2026", "dateId": "Dilaporkan 21 Des 2026", "placeEn": "São Paulo, Brazil", "placeId": "São Paulo, Brasil", "src": "Good News Network", "url": "https://www.goodnewsnetwork.org/barbers-custom-hairpieces-help-over-200-kids-reclaim-confidence-after-injuries/", "tEn": "A São Paulo barber makes free hairpieces for 200+ children", "tId": "Tukang cukur São Paulo membuat rambut palsu gratis untuk 200+ anak", "xEn": "Francisco Oliveira makes individually measured hair prostheses, free of charge, for children who lost their hair to burns, alopecia, infections or accidents — more than 200 children so far.", "xId": "Francisco Oliveira membuat prostesis rambut yang diukur khusus, tanpa biaya, untuk anak-anak yang kehilangan rambut karena luka bakar, alopecia, infeksi, atau kecelakaan; jumlahnya telah melampaui 200 anak."},
+{"id": 50, "region": "world", "cat": "kindness", "color": "#f3bd77", "d": 20261221, "dateEn": "Reported 21 Dec 2026", "dateId": "Dilaporkan 21 Des 2026", "placeEn": "Canberra, Australia", "placeId": "Canberra, Australia", "src": "Good News Network (ABC News Australia)", "url": "https://www.goodnewsnetwork.org/non-verbal-autist-recycles-1-million-cans-and-bottles-raising-32k-for-charity/", "tEn": "A million bottles and cans recycled into A$32,000 for charity", "tId": "Satu juta botol dan kaleng didaur ulang menjadi 32.000 dolar Australia untuk amal", "xEn": "Through RecycleAbilities, Ryan Gilligan has recycled more than a million glass bottles and cans from about 70 partners since 2021, raising A$32,000 for charity.", "xId": "Melalui RecycleAbilities, Ryan Gilligan telah mendaur ulang lebih dari satu juta botol kaca dan kaleng dari sekitar 70 mitra sejak 2021, mengumpulkan 32.000 dolar Australia untuk amal."},
+{"id": 51, "region": "world", "cat": "kindness", "color": "#d9c7f0", "d": 20261215, "dateEn": "15 Dec 2026", "dateId": "15 Des 2026", "placeEn": "United States", "placeId": "Amerika Serikat", "src": "The Greater Boston Food Bank", "url": "https://www.gbfb.org/news/press-releases/greater-boston-food-bank-receive-6-25-million-feeding-americas-largest-ever-gift-end-hunger-expanding-food-access-across-eastern-massachusetts/", "tEn": "A $1 billion gift for food banks across the United States", "tId": "Hadiah 1 miliar dolar untuk bank makanan di seluruh AS", "xEn": "MacKenzie Scott gave $1 billion in unrestricted funds shared among every eligible Feeding America partner food bank, plus $75 million to the national organisation — the largest gift in Feeding America's history.", "xId": "MacKenzie Scott memberikan dana tanpa ikatan sebesar 1 miliar dolar yang dibagi kepada setiap bank makanan mitra Feeding America yang memenuhi syarat, ditambah 75 juta dolar untuk organisasi nasionalnya; hadiah terbesar dalam sejarah Feeding America."},
+{"id": 52, "region": "world", "cat": "wildlife", "color": "#fa8e66", "d": 20261222, "dateEn": "22 Dec 2026", "dateId": "22 Des 2026", "placeEn": "Palmyra Atoll, Pacific", "placeId": "Atol Palmyra, Pasifik", "src": "ZSL", "url": "https://www.zsl.org/news-and-events/news/wild-population-endangered-kingfisher-grows-14", "tEn": "The wild sihek population grows to 14", "tId": "Populasi liar sihek tumbuh menjadi 14 ekor", "xEn": "Five hand-reared young sihek released on Palmyra Atoll joined the nine there since 2024, taking the wild population of this Extinct-in-the-Wild kingfisher to 14; fewer than 150 exist worldwide.", "xId": "Lima sihek muda yang dibesarkan dengan tangan dan dilepas di Atol Palmyra bergabung dengan sembilan ekor yang ada sejak 2024, sehingga populasi liar burung raja udang yang Punah di Alam Liar ini menjadi 14 ekor; totalnya di dunia kurang dari 150 ekor."},
+{"id": 53, "region": "world", "cat": "wildlife", "color": "#f9dc6b", "d": 20261203, "dateEn": "3 Dec 2026", "dateId": "3 Des 2026", "placeEn": "Global & Arabian Peninsula", "placeId": "Global dan Semenanjung Arab", "src": "IUCN", "url": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red", "tEn": "Sei whales and Arabian oryx both move to safer Red List status", "tId": "Paus sei dan oryx Arab membaik statusnya di Daftar Merah IUCN", "xEn": "IUCN moved sei whales from Endangered to Vulnerable — mature numbers projected from about 15,000 in the mid-1970s to about 45,000 in 2026 — and Arabian oryx from Vulnerable to Near Threatened, with more than 1,200 mature animals in the wild.", "xId": "IUCN memindahkan paus sei dari Terancam Punah menjadi Rentan, dengan proyeksi jumlah dewasa dari sekitar 15.000 pada pertengahan 1970-an menjadi sekitar 45.000 pada 2026, dan oryx Arab dari Rentan menjadi Hampir Terancam, dengan lebih dari 1.200 ekor dewasa di alam liar."},
+{"id": 54, "region": "world", "cat": "wildlife", "color": "#aac2aa", "d": 20261212, "dateEn": "12 Dec 2026", "dateId": "12 Des 2026", "placeEn": "Vichada, Colombia", "placeId": "Vichada, Kolombia", "src": "WCS Colombia", "url": "https://colombia.wcs.org/en-us/WCS-Colombia/News/articleType/ArticleView/articleId/26950/The-Orinoco-Crocodile-Is-Building-a-Home-in-the-Tomo-River.aspx", "tEn": "19 Orinoco crocodiles released into the Tomo River", "tId": "19 buaya Orinoco dilepasliarkan ke Sungai Tomo", "xEn": "Nineteen breeding-age Orinoco crocodiles — 17 females and 2 males — were released into the Tomo River at El Tuparro, taking releases in the area since 2015 to 115.", "xId": "Sembilan belas buaya Orinoco usia reproduksi, 17 betina dan 2 jantan, dilepas ke Sungai Tomo di El Tuparro, sehingga total pelepasan di kawasan itu sejak 2015 mencapai 115 ekor."},
+{"id": 55, "region": "world", "cat": "kindness", "color": "#ffd9c0", "d": 20261121, "dateEn": "21 Nov 2026", "dateId": "21 Nov 2026", "placeEn": "Huber Heights, Ohio, USA", "placeId": "Huber Heights, Ohio, AS", "src": "People (WHIO)", "url": "https://people.com/ohio-teen-hailed-for-saving-life-of-neighbor-pinned-underneath-suv-12294049", "tEn": "A 15-year-old and his family push a 5,000-pound SUV off their neighbour", "tId": "Remaja dan keluarganya mendorong SUV dari tubuh tetangga", "xEn": "Raylan Drake, 15, with his father and mother pushed the SUV pinning Jake Williams, 37, until he was free; Williams, who had five broken ribs and a collapsed lung, was home before Thanksgiving.", "xId": "Raylan Drake yang berusia 15 tahun bersama ayah dan ibunya mendorong SUV yang menindih Jake Williams yang berusia 37 tahun hingga ia bebas; Williams yang mengalami lima rusuk patah dan paru kolaps sudah pulang sebelum Thanksgiving."},
+{"id": 56, "region": "world", "cat": "kindness", "color": "#9ec3d5", "d": 20261221, "dateEn": "Announced 21 Dec 2026", "dateId": "Diumumkan 21 Des 2026", "placeEn": "Petah Tikva", "placeId": "Petah Tikva", "src": "IFCJ (Jerusalem Post / Clalit)", "url": "https://www.ifcj.org/news/stand-for-israel-blog/israeli-woman-donates-kidney-to-four-year-old-palestinian-girl", "tEn": "A mother of four donates a kidney to a 4-year-old girl", "tId": "Ibu empat anak mendonorkan ginjal untuk anak 4 tahun", "xEn": "Rivka Sagi donated a kidney to Mina, a 4-year-old Palestinian girl from Tulkarm who had been on dialysis up to six times a week; after the successful transplant, Mina no longer needs dialysis.", "xId": "Rivka Sagi mendonorkan ginjal kepada Mina, anak perempuan Palestina berusia 4 tahun dari Tulkarm yang menjalani dialisis hingga enam kali seminggu; setelah transplantasi berhasil, Mina tidak lagi memerlukan dialisis."},
+{"id": 57, "region": "world", "cat": "kindness", "color": "#e0f661", "d": 20261222, "dateEn": "22 Dec 2026", "dateId": "22 Des 2026", "placeEn": "Glasgow, Scotland", "placeId": "Glasgow, Skotlandia", "src": "Celtic FC Foundation", "url": "https://charity.celticfc.com/news/celtic-fc-foundation-christmas-appeal-raises-and-distributes-record-total-of-475k/", "tEn": "Celtic supporters distribute £475,000 to struggling families", "tId": "Pendukung Celtic menyalurkan £475.000 untuk keluarga kesulitan", "xEn": "Celtic FC Foundation distributed a record £475,000, directly helping 1,155 families, 466 pensioners and vulnerable people, and 825 children in Glasgow, with donations to 43 grassroots organisations.", "xId": "Celtic FC Foundation menyalurkan rekor £475.000 yang membantu langsung 1.155 keluarga, 466 pensiunan dan warga rentan, serta 825 anak di Glasgow, ditambah donasi kepada 43 organisasi akar rumput."},
+{"id": 58, "region": "world", "cat": "kindness", "color": "#bfe3c6", "d": 20261212, "dateEn": "12 Dec 2026", "dateId": "12 Des 2026", "placeEn": "Gaithersburg, Maryland, USA", "placeId": "Gaithersburg, Maryland, AS", "src": "City of Gaithersburg", "url": "https://www.gaithersburgmd.gov/Home/Components/News/News/10293/16", "tEn": "Gaithersburg neighbours give Christmas gifts to 1,337 children", "tId": "Warga Gaithersburg memberi hadiah Natal untuk 1.337 anak", "xEn": "In its 28th year, the Holiday Giving programme — powered by sponsors, donations and volunteers — served 1,337 children aged 1–17 with gift cards, hats, scarves, gloves and books.", "xId": "Pada tahun ke-28, program Holiday Giving yang bertumpu pada sponsor, donasi, dan relawan melayani 1.337 anak berusia 1–17 tahun dengan kartu hadiah, topi, syal, sarung tangan, dan buku."},
+{"id": 59, "region": "world", "cat": "kindness", "color": "#f7c8d8", "d": 20261117, "dateEn": "17 Nov 2026", "dateId": "17 Nov 2026", "placeEn": "Chisamba, Zambia", "placeId": "Chisamba, Zambia", "src": "Build It International", "url": "https://www.builditinternational.org/new-classrooms-new-skills-new-opportunities-for-malundu/", "tEn": "Malundu's young people build their own school", "tId": "Pemuda Malundu membangun sekolah mereka sendiri", "xEn": "The Malundu community opened three classrooms, a library, a head teacher's office and VIP latrines to replace a hut and lessons under a tree; 17 local young people were trained in construction and helped build it.", "xId": "Komunitas Malundu meresmikan tiga ruang kelas, perpustakaan, kantor kepala sekolah, dan jamban VIP menggantikan gubuk dan belajar di bawah pohon; 17 pemuda setempat dilatih konstruksi dan ikut membangunnya."},
+{"id": 60, "region": "world", "cat": "kindness", "color": "#c4f041", "d": 20261202, "dateEn": "2 Dec 2026", "dateId": "2 Des 2026", "placeEn": "Miami, Florida, USA", "placeId": "Miami, Florida, AS", "src": "The Florida Catholic", "url": "https://www.thefloridacatholic.org/dioceses/miami/a-cuban-christmas-dinner-for-100-people/article_e82bfe07-1e27-4343-b443-d3795960c534.html", "tEn": "Miami volunteers cook — and sit down to eat — with nearly 100 homeless guests", "tId": "Relawan Miami memasak dan makan bersama hampir 100 orang tunawisma", "xEn": "Volunteers from Servants of the Pierced Hearts and their families cooked a Cuban-style Christmas dinner under an overpass, served it, then sat at the table, learned guests' names and heard their stories.", "xId": "Relawan Servants of the Pierced Hearts dan keluarga mereka memasak makan malam Natal ala Kuba di bawah jalan layang, menyajikannya, lalu duduk semeja, mengenal para tamu dengan nama, dan mendengarkan cerita mereka."},
+{"id": 61, "region": "world", "cat": "education", "color": "#bce6fa", "d": 20261201, "dateEn": "Announced 1 Dec 2026", "dateId": "Diumumkan 1 Des 2026", "placeEn": "Sudan", "placeId": "Sudan", "src": "UNICEF Sudan", "url": "https://www.unicef.org/sudan/press-releases/education-above-all-foundation-and-unicef-expand-access-education-more-116000-out", "tEn": "More than 116,000 out-of-school Sudanese children back to learning", "tId": "116.000+ anak Sudan putus sekolah kembali belajar", "xEn": "Education Above All Foundation and UNICEF, supported by Qatar Fund, have helped more than 116,000 out-of-school and emergency-affected children reach education since 2025, about 19,000 of them in alternative centres.", "xId": "Education Above All Foundation dan UNICEF yang didukung Qatar Fund telah membantu lebih dari 116.000 anak putus sekolah dan terdampak darurat mengakses pendidikan sejak 2025, sekitar 19.000 di antaranya di pusat pembelajaran alternatif."},
+{"id": 62, "region": "world", "cat": "health", "color": "#f3bd77", "d": 20261202, "dateEn": "2 Dec 2026", "dateId": "2 Des 2026", "placeEn": "Namibia", "placeId": "Namibia", "src": "WHO", "url": "https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem", "tEn": "WHO validates Namibia's elimination of trachoma", "tId": "Namibia divalidasi WHO mengeliminasi trakoma", "xEn": "WHO validated Namibia as the 35th country worldwide — and 12th in WHO's African Region — to eliminate trachoma as a public health problem, with surveillance continuing.", "xId": "WHO memvalidasi Namibia sebagai negara ke-35 di dunia dan ke-12 di Kawasan Afrika WHO yang mengeliminasi trakoma sebagai masalah kesehatan publik, dengan surveilans yang berlanjut."},
+{"id": 63, "region": "world", "cat": "health", "color": "#d9c7f0", "d": 20261201, "dateEn": "1 Dec 2026", "dateId": "1 Des 2026", "placeEn": "Guyana", "placeId": "Guyana", "src": "WHO", "url": "https://www.who.int/news/item/01-12-2026-guyana-s-innovative-approach-helps-eliminate-mother-to-child-transmission-of-hiv-and-syphilis", "tEn": "Guyana eliminates mother-to-child transmission of HIV and syphilis", "tId": "Guyana mengeliminasi penularan HIV dan sifilis ibu ke anak", "xEn": "WHO announced Guyana has eliminated mother-to-child transmission of HIV and syphilis as a public health problem, joining 14 validated countries and territories in the Americas.", "xId": "WHO mengumumkan Guyana telah mengeliminasi penularan HIV dan sifilis dari ibu ke anak sebagai masalah kesehatan publik, bergabung dengan 14 negara dan wilayah tervalidasi di kawasan Amerika."},
+{"id": 64, "region": "world", "cat": "health", "color": "#fa8e66", "d": 20261130, "dateEn": "30 Nov 2026 journal", "dateId": "Jurnal 30 Nov 2026", "placeEn": "Three sites, USA", "placeId": "Tiga lokasi di AS", "src": "Northwestern University Feinberg", "url": "https://news.feinberg.northwestern.edu/2026/12/07/metastatic-breast-cancer-patients-survive-years-longer-after-experimental-treatment/", "tEn": "Small phase-2 trial: 36.2-month median survival in 30 women with HER2 breast cancer", "tId": "Uji fase 2 kecil kanker payudara HER2 pada 30 perempuan", "xEn": "In a single-arm phase-2 trial of 30 women with HER2-positive breast cancer spread to the leptomeninges, radiotherapy followed by trastuzumab–pertuzumab into the spinal fluid gave a median survival of 36.2 months, against a historical 4.4 months in 1997–2012. Without a randomised control, this does not yet prove cause or apply to everyone.", "xId": "Dalam uji fase 2 satu lengan pada 30 perempuan dengan kanker payudara HER2-positif yang menyebar ke leptomeninges, radioterapi yang dilanjutkan trastuzumab–pertuzumab ke cairan serebrospinal menghasilkan median bertahan hidup 36,2 bulan, dibandingkan angka historis 4,4 bulan pada 1997–2012. Tanpa kontrol acak, hasil ini belum membuktikan sebab dan belum berlaku umum."}
 ];
-var STACK_COLORS=["#c4f041","#f3bd77","#bce6fa","#fa8e66","#aac2aa","#9ec3d5"];
+var STACK_COLORS=["#f7c8d8","#c4f041","#bce6fa","#f3bd77","#d9c7f0","#fa8e66","#f9dc6b","#aac2aa","#ffd9c0","#9ec3d5","#e0f661","#bfe3c6"];
+/* the twelve strongest picks stack large; the other 52 live in the grid */
+var FEATURED=[28,45,35,2,56,29,47,36,46,30,52,59];
 
 /* ---------------- i18n ---------------- */
 var ID={
@@ -847,18 +1110,18 @@ about_hand:"apa ini?",about_h2:"Umpan yang menolak merusak harimu.",
 about_p:"Kebanyakan umpan dirancang membuatmu marah, karena kemarahan membuatmu terus menggulir. Umpan ini dirancang sebaliknya: cerita dikurasi dengan memeriksa sumber bernama sebelum diterbitkan, dan halaman ini mendokumentasikan saluran penemuan otomatis yang dirancang untuk menjaganya tetap segar.",
 orbit_core:"hanya kabar baik",sat1:"Satwa",sat2:"Sehat",sat3:"Sekolah",sat4:"Laut",sat5:"Hutan",sat6:"Desa",sat7:"Sains",sat8:"Anak",
 pr1h:"Cerita nyata, sumber bernama",pr1p:"Setiap kartu tertaut ke penerbit bernama — lembaga PBB, kebun binatang, universitas, pemerintah kota. Jika sebuah media memuat laporan organisasi lain, asal laporan itu juga disebut pada kartu. Jika tidak bisa diperiksa, tidak diterbitkan.",
-pr2h:"Indonesia dulu, dunia ikut",pr2p:"Sepuluh dari dua puluh dua cerita pertama berasal dari Indonesia: orangutan kembali ke hutan Kalimantan, siswa memenangkan medali robotik, 2.018 sekolah meraih penghargaan lingkungan.",
+pr2h:"Indonesia dulu, dunia ikut",pr2p:"Sembilan belas dari enam puluh empat cerita berasal dari Indonesia, dan kebaikan memimpin: operasi katarak gratis di Medan, kaki dan tangan palsu dipasang di Banjarnegara, air bersih untuk 200 warga Margamulya.",
 pr3h:"Terbuka untuk semua orang",pr3p:"Tanpa pendaftaran, tanpa dinding bayar, tanpa algoritma yang menentukan perasaanmu. Saring menurut wilayah atau topik, cari, dan baca sumber bernama dalam satu ketukan.",
 bb_hand:"umpan yang biasa",bb_h2:"Terlalu banyak hal menarikmu menjauh dari yang benar-benar penting.",
 doom1:"krisis lagi",doom2:"kemarahan lagi",doom3:"siapa menang debat?",doom4:"terkini: semua rusak",doom5:"malapetaka, diperbarui tiap jam",doom6:"umpan kemarahan",
 bb_swap:"jadi kami membuat kebalikannya →",bb_cta:"Lihat kabar baiknya",
-feed_hand:"panen 22 Des 2026",feed_h2:"Umpannya. Tidak ada selain yang baik.",
-feed_p:"Potret yang dikurasi 22 Desember 2026 dari penerbit bernama. Ketuk kartu mana pun untuk versi singkatnya, atau langsung lompat ke laporan tertaut dan baca selengkapnya.",
+feed_hand:"panen 23 Des 2026 — kebaikan dulu",feed_h2:"Umpannya. Tidak ada selain yang baik.",
+feed_p:"Potret yang dikurasi 23 Desember 2026: 64 cerita terperiksa, 27 di antaranya perbuatan kebaikan manusia. Dua belas pilihan terkuat bertumpuk di bawah; 52 sisanya menyusul dalam tumpukan menurut tema — gulir dan setiap kartu terbang membuka kartu berikutnya. Cari atau saring, dan semua cerita yang cocok berbaris di kisi.",
 search_ph:"Cari cerita, tempat, sumber…",sort_label:"Urutkan",sort_new:"Terbaru dulu",sort_old:"Terlama dulu",
 feed_note:"setiap kartu = satu sumber terperiksa",
 empty_hand:"hmm, tidak ada di sini…",empty_p:"Belum ada cerita yang cocok dengan kombinasi itu. Coba hapus pencarian atau pilih wilayah lain.",empty_btn:"Atur ulang saringan",
 how_hand:"mesin di balik senyum",how_h2:"Cara kabar baik baru akan ditemukan.",
-how_p:"Halaman ini adalah potret statis yang dikurasi pada 22 Desember 2026 — halaman ini tidak memeriksa apa pun secara langsung. Di bawah ini saluran penemuan yang dirancang untuknya: memeriksa penerbit tepercaya, menilai kepositifan sungguhan, memverifikasi sumber bernama, dan menerbitkan yang lolos. Tekan jalankan untuk simulasi memakai angka nyata potret ini.",
+how_p:"Halaman ini adalah potret statis yang dikurasi pada 23 Desember 2026 — halaman ini tidak memeriksa apa pun secara langsung. Di bawah ini saluran penemuan yang dirancang untuknya: memeriksa penerbit tepercaya, menilai kepositifan sungguhan, memverifikasi sumber bernama, dan menerbitkan yang lolos. Tekan jalankan untuk simulasi memakai angka nyata potret ini.",
 pipe_label:"Saluran penemuan",pipe_run:"Jalankan simulasi penemuan",
 s1h:"Periksa daftar sumber",s1p:"Sesuai jadwal, mesin akan membaca umpan RSS dan API publik dari penerbit terkurasi — lembaga PBB, kelompok konservasi, universitas, pemerintah kota — dalam bahasa Indonesia dan Inggris.",
 s2h:"Nilai kepositifan nyata",s2p:"Pengklasifikasi kata kunci dan model akan menyimpan cerita tentang pemulihan, penyelamatan, rekor, yang pertama, dan orang yang menolong — dan membuang konflik, bencana, kejahatan, dan umpan kemarahan, seviral apa pun.",
@@ -866,39 +1129,41 @@ s2tag:"pengklasifikasi",
 s3h:"Hapus duplikat dan tentukan lokasi",s3p:"Cerita yang sama dari lima media akan menjadi satu kartu. Setiap yang lolos akan diberi label wilayah — Indonesia, Asia Tenggara, atau Dunia — dan topiknya.",s3tag:"dedupe",
 s4h:"Verifikasi sumber bernama",s4p:"Mesin akan menelusuri setiap cerita ke penerbit bernama dan menyimpan tautan itu di kartu. Cerita tanpa sumber bernama yang bisa dilacak akan ditolak.",s4tag:"asal-usul",
 s5h:"Terbitkan ke umpan",s5p:"Kartu terverifikasi akan ditulis ke umpan publik sebagai halaman statis — cepat, gratis dihos, bisa dibaca siapa pun, tanpa akun dan tanpa pelacakan.",s5tag:"publik",
-console_title:"// mesin-penemuan — simulasi pada potret 22 Des 2026",console_idle:"diam — tekan “Jalankan simulasi penemuan”",
-reg_h:"Penerbit pada potret ini",reg_p:"Setiap penerbit yang benar-benar tertaut dari 22 kartu di atas — daftar ini dibuat dari umpannya sendiri, jadi tidak akan pernah menyimpang dari ceritanya. Daftar ini sekaligus menjadi usulan daftar sumber yang akan diperiksa saluran penemuan.",
+console_title:"// mesin-penemuan — simulasi pada potret 23 Des 2026",console_idle:"diam — tekan “Jalankan simulasi penemuan”",
+reg_h:"Penerbit pada potret ini",reg_p:"Setiap penerbit yang benar-benar tertaut dari 64 kartu di atas — daftar ini dibuat dari umpannya sendiri, jadi tidak akan pernah menyimpang dari ceritanya. Daftar ini sekaligus menjadi usulan daftar sumber yang akan diperiksa saluran penemuan.",
 code_h:"Terbuka sejak dirancang",code_c1:"# sources.yaml — contoh konfigurasi saluran yang diusulkan",code_c2:"# jadwal yang diusulkan",code_p:"Saluran ini dirancang untuk dirilis dengan lisensi MIT bersama repositori publiknya. Sampai saat itu, konfigurasi ini adalah cetak birunya: ganti daftar sumbernya, jalankan umpan kabar baik untuk kotamu sendiri.",
-st1:"cerita kabar baik terverifikasi pada potret pertama",st2:"Indonesia, Asia Tenggara, dan dunia yang lebih luas",
+st1:"cerita kabar baik terverifikasi pada potret ini — 27 di antaranya kebaikan",st2:"Indonesia, Asia Tenggara, dan dunia yang lebih luas — menurut tempat kejadian",
 st3:"orangutan kembali ke alam liar — dan 8 bayi lahir bebas",st4:"jiwa diselamatkan upaya malaria sejak 2000, menurut WHO",
 faq_hand:"pertanyaan bagus",faq_h2:"Jawaban lurus.",faq_p:"Semua tentang asal cerita, cara otomatisasinya bekerja, dan untuk apa halaman ini.",
 q1:"Apakah saya perlu akun untuk membaca?",a1:"Tidak. Umpannya publik dan gratis untuk siapa pun, selamanya. Tidak ada pendaftaran, tidak ada dinding bayar, dan tidak ada pelacakan — buka halamannya dan baca.",
 q2:"Apakah cerita ini nyata?",a2:"Ya. Setiap kartu adalah peristiwa nyata yang dilaporkan dan tertaut ke penerbit bernama — lembaga PBB, kebun binatang, universitas, pemerintah. Jika sebuah media memuat laporan organisasi lain, kartu menyebut asal itu dalam tanda kurung. Ketuk “Baca sumbernya” pada kartu mana pun dan periksa sendiri.",
-q3:"Bagaimana konten baru akan ditemukan?",a3:"Halaman ini adalah potret statis yang dikurasi pada 22 Desember 2026, jadi belum ada yang memeriksa secara langsung di sini. Saluran yang dirancang untuknya akan memeriksa daftar penerbit tepercaya sesuai jadwal, menilai cerita untuk kepositifan sungguhan, menghapus duplikat, memverifikasi sumber bernama, dan menerbitkan yang lolos. Simulasi di atas menjalankan lima langkah itu memakai angka nyata potret ini.",
-q4:"Mengapa banyak Indonesia?",a4:"Karena kabar baik itu lokal dulu. Sepuluh dari dua puluh dua cerita pertama berasal dari Indonesia, enam lagi Asia Tenggara (Bhutan dihitung dalam kawasan Asia Tenggara WHO), dan enam dari dunia yang lebih luas — jadi umpannya terasa seperti rumah dan tetap menunjukkan planet ini.",
+q3:"Bagaimana konten baru akan ditemukan?",a3:"Halaman ini adalah potret statis yang dikurasi pada 23 Desember 2026, jadi belum ada yang memeriksa secara langsung di sini. Saluran yang dirancang untuknya akan memeriksa daftar penerbit tepercaya sesuai jadwal, menilai cerita untuk kepositifan sungguhan, menghapus duplikat, memverifikasi sumber bernama, dan menerbitkan yang lolos. Simulasi di atas menjalankan lima langkah itu memakai angka nyata potret ini.",
+q4:"Mengapa banyak Indonesia?",a4:"Karena kabar baik itu lokal dulu. Sembilan belas dari enam puluh empat cerita terjadi di Indonesia, enam belas di Asia Tenggara selain Indonesia, dan dua puluh sembilan di dunia yang lebih luas. Wilayah mengikuti tempat kejadian, bukan asal orangnya — jadi umpannya terasa seperti rumah dan tetap menunjukkan planet ini.",
 q5:"Apakah sumbernya terbuka?",a5:"Dirancang untuk itu: cetak biru saluran dan format daftar sumber di halaman ini dimaksudkan dirilis dengan lisensi MIT setelah repositori publiknya diterbitkan. Sampai repositori itu ada, anggap konfigurasi di atas sebagai rancangan, bukan unduhan.",
 q6:"Untuk apa halaman ini?",a6:"Halaman ini dibuat untuk poidh Base Bounty 1627: “Bangun umpan sosial yang hanya menampilkan hal baik yang terjadi di dunia.” Halaman bountynya tertaut di kaki halaman.",
 cta_hand:"satu hal terakhir",cta_h2:"Akhiri hari ini dengan catatan baik.",
-cta_p:"Dua puluh dua alasan terperiksa untuk merasa lebih baik tentang dunia, masing-masing satu ketukan dari sumber bernama. Bagikan umpan ini kepada seseorang yang terus doomscrolling.",
+cta_p:"Enam puluh empat alasan terperiksa untuk merasa lebih baik tentang dunia, masing-masing satu ketukan dari sumber bernama. Bagikan umpan ini kepada seseorang yang terus doomscrolling.",
 cta_btn1:"Baca umpannya",cta_btn2:"Lihat bountynya",
 foot_p:"Umpan sosial yang hanya menampilkan hal baik yang terjadi di dunia — cerita nyata, sumber bernama, terbuka untuk semua orang.",
-foot_explore:"Jelajahi",foot_about:"Tentang",foot_oss:"Saluran terbuka sejak dirancang",foot_snapshot:"Potret: 22 Des 2026",
+foot_explore:"Jelajahi",foot_about:"Tentang",foot_oss:"Saluran terbuka sejak dirancang",foot_snapshot:"Potret: 23 Des 2026",
 foot_note1:"Dibuat untuk poidh Base Bounty 1627 · Setiap cerita tertaut ke sumber bernama",foot_note2:"dibuat dengan harapan, di Indonesia",
 dlg_read:"Baca sumbernya",dlg_copy:"Salin tautan cerita",dlg_copied:"Tersalin — buat hari seseorang lebih baik."
 };
 var STR={
 en:{regions:{all:"All regions",id:"Indonesia",sea:"Southeast Asia",world:"World"},
- cats:{all:"All topics",wildlife:"Wildlife",environment:"Environment",community:"Community",health:"Health",innovation:"Innovation"},
- read:"Read source",featured_hand:"every story, one stack",featured_src:"Source",
+ cats:{all:"All topics",kindness:"Kindness",wildlife:"Wildlife",environment:"Environment",community:"Community",health:"Health",innovation:"Innovation",education:"Education"},
+ read:"Read source",featured_hand:"12 stories to hold on to",featured_src:"Source",grid_hand:function(n){return n+" more good things";},grid_sub:"the rest of the harvest — scroll the stacks, tap any card",results_hand:function(n){return n===1?"1 matching story":n+" matching stories";},results_sub:"every match, in the grid",
  stack_hint:"Keep scrolling ↓",stack_pos:function(i,n){return "Story "+i+" of "+n;},
+ deck_nav:"Jump to a theme stack",deck_keep:"Keep scrolling ↓",deck_range:function(a,b,n){return "Stories "+a+"\u2013"+b+" of "+n;},deck_reset:function(t){return "Back to the start of the "+t+" stack";},
  fstat1:"released since 2016",fstat2:"born in the wild",fstat3:"Bukit Baka Bukit Raya National Park",
  count:function(n,total){return "Showing "+n+" of "+total+" stories";},
  rot:["good","hopeful","kind","bright"],
  runAgain:"Run it again",running:"Running…"},
 id:{regions:{all:"Semua wilayah",id:"Indonesia",sea:"Asia Tenggara",world:"Dunia"},
- cats:{all:"Semua topik",wildlife:"Satwa liar",environment:"Lingkungan",community:"Komunitas",health:"Kesehatan",innovation:"Inovasi"},
- read:"Baca sumber",featured_hand:"semua cerita, satu tumpukan",featured_src:"Sumber",
+ cats:{all:"Semua topik",kindness:"Kebaikan",wildlife:"Satwa liar",environment:"Lingkungan",community:"Komunitas",health:"Kesehatan",innovation:"Inovasi",education:"Pendidikan"},
+ read:"Baca sumber",featured_hand:"12 cerita pilihan untuk disimpan di hati",featured_src:"Sumber",grid_hand:function(n){return n+" hal baik lainnya";},grid_sub:"sisa panennya — gulir tumpukannya, ketuk kartu mana pun",results_hand:function(n){return n+" cerita yang cocok";},results_sub:"semua yang cocok, di dalam kisi",
  stack_hint:"Terus gulir ↓",stack_pos:function(i,n){return "Cerita "+i+" dari "+n;},
+ deck_nav:"Lompat ke tumpukan tema",deck_keep:"Terus gulir ↓",deck_range:function(a,b,n){return "Cerita "+a+"\u2013"+b+" dari "+n;},deck_reset:function(t){return "Kembali ke awal tumpukan "+t;},
  fstat1:"dilepas sejak 2016",fstat2:"lahir di alam liar",fstat3:"Taman Nasional Bukit Baka Bukit Raya",
  count:function(n,total){return "Menampilkan "+n+" dari "+total+" cerita";},
  rot:["baik","hangat","cerah","indah"],
@@ -924,7 +1189,7 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
     if(rnd()<0.22)t.style.background="#e7e7e7";
     m.appendChild(t);
   }
-  var places=["Surabaya","Kalimantan","Chiang Mai","Bhutan","Nelson","Okavango","Garissa","Bali","Cimahi","Shenzhen","Terengganu","Salak Phra","Yogyakarta","Jakarta"];
+  var places=["kindness","kebaikan","menolong","berbagi","merawat","menyelamatkan","hope","harapan","Medan","Banjarnegara","Da Nang","Margamulya","Glasgow","Palmyra","Merauke","Quezon City"];
   var html=places.map(function(p){return "<span>"+p+"</span>"}).join("");
   $("#ticker").innerHTML=html+html;
 })();
@@ -984,6 +1249,14 @@ if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",functi
   }else{
     motionSync();
   }
+  if(reducedMotion.matches){
+    deckState.forEach(function(d){
+      d.box.style.height="";
+      d.cards.forEach(function(c){c.style.transform="";c.style.opacity="";c.style.visibility="";c.style.pointerEvents="";c.inert=false;c.removeAttribute("aria-hidden")});
+    });
+  }else{
+    measureDecks();updateDecks();
+  }
 });
 
 if("IntersectionObserver" in window){
@@ -1021,67 +1294,363 @@ function text(s){return lang==="id"?s.xId:s.xEn}
 function place(s){return lang==="id"?s.placeId:s.placeEn}
 function date(s){return lang==="id"?s.dateId:s.dateEn}
 
-function renderFeed(){
-  var st=STR[lang];
-  var q=state.q.trim().toLowerCase();
-  var list=STORIES.filter(function(s){
-    if(state.region!=="all"&&s.region!==state.region)return false;
-    if(state.cat!=="all"&&s.cat!==state.cat)return false;
-    if(q){
-      var hay=(s.tEn+" "+s.tId+" "+s.xEn+" "+s.xId+" "+s.placeEn+" "+s.placeId+" "+s.src).toLowerCase();
-      if(hay.indexOf(q)===-1)return false;
-    }
-    return true;
-  });
-  list.sort(function(a,b){
-    if(state.sort==="new")return b.d-a.d;
-    if(state.sort==="old")return a.d-b.d;
-    return title(a).localeCompare(title(b));
-  });
-  var html="";
-  if(list.length){
-    html='<div class="stack-head"><span class="hand">'+st.featured_hand+'</span>'+
-      '<span class="stack-hint">'+st.stack_hint+"</span></div>";
-    list.forEach(function(s,i){
-      html+=
-      '<article class="stack-card" data-story="'+s.id+'" style="z-index:'+(i+1)+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
-        '<div class="stack-body">'+
-          '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
-            '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+list.length+"</span>"+
-            '<span class="sr-only">'+st.stack_pos(i+1,list.length)+"</span></div>"+
-          '<span class="cat">'+STR[lang].cats[s.cat]+" \u00b7 "+STR[lang].regions[s.region]+"</span>"+
-          '<h3><button type="button" class="card-title-btn">'+esc(title(s))+"</button></h3>"+
-          "<p>"+esc(text(s))+"</p>"+
-          (s.id===2
-            ? '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"
-            : "")+
-          '<div class="stack-actions">'+
-            '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
-            '<span class="stack-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
-          "</div>"+
-        "</div>"+
-        '<div class="stack-art" aria-hidden="true">'+artHTML(s,true)+
-          '<span class="big-no">'+(i+1)+"</span></div>"+
-      "</article>";
-    });
-  }
-  $("#stack").innerHTML=html;
-  $("#stack").querySelectorAll(".stack-card").forEach(function(card){
+function stackCardHTML(s,i,n,st){
+  return '<article class="stack-card" data-story="'+s.id+'" style="z-index:'+(i+1)+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
+    '<div class="stack-body">'+
+      '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
+        '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+n+"</span>"+
+        '<span class="sr-only">'+st.stack_pos(i+1,n)+"</span></div>"+
+      '<span class="cat">'+STR[lang].cats[s.cat]+" \u00b7 "+STR[lang].regions[s.region]+"</span>"+
+      '<h3><button type="button" class="card-title-btn">'+esc(title(s))+"</button></h3>"+
+      "<p>"+esc(text(s))+"</p>"+
+      (s.id===2
+        ? '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"
+        : "")+
+      '<div class="stack-actions">'+
+        '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
+        '<span class="stack-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
+      "</div>"+
+    "</div>"+
+    '<div class="stack-art" aria-hidden="true">'+artHTML(s,true)+
+      '<span class="big-no">'+(i+1)+"</span></div>"+
+  "</article>";
+}
+
+function gridCardHTML(s,i,st){
+  return '<article class="card" data-story="'+s.id+'" style="background:'+s.color+'">'+
+    '<div class="card-art" aria-hidden="true">'+artHTML(s,false)+
+      '<span class="place">'+esc(place(s))+"</span>"+
+      '<span class="big-no">'+(i+1)+"</span></div>"+
+    '<div class="card-body">'+
+      '<div class="card-top"><span class="cat">'+STR[lang].cats[s.cat]+" \u00b7 "+STR[lang].regions[s.region]+"</span>"+
+      "<time>"+esc(date(s))+"</time></div>"+
+      '<h3><button type="button" class="card-title-btn">'+esc(title(s))+"</button></h3>"+
+      "<p>"+esc(text(s))+"</p>"+
+      '<div class="card-foot"><span class="src">'+esc(s.src)+"</span>"+
+      '<a class="read" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+" \u2197</a></div>"+
+    "</div></article>";
+}
+
+function bindCards(container){
+  container.querySelectorAll("[data-story]").forEach(function(card){
     card.addEventListener("click",function(e){
       if(e.target.closest("a"))return;
       var id=Number(card.getAttribute("data-story"));
       openStory(STORIES.filter(function(x){return x.id===id})[0]);
     });
   });
+}
+
+/* ---------------- 52 stories: themed flying-card decks ----------------
+   The 52 non-featured stories are grouped by theme into decks of at
+   most seven cards. Each pastel panel sticks while the top card
+   flies up and tilts away (direction varies card to card), revealing
+   the next card peeking underneath in a different colour. Variants
+   rotate through full-colour, white and black cards, title size
+   follows title length so nothing is ever clipped, and a tilted
+   word ribbon runs between decks. */
+var DECK_ORDER=["kindness","wildlife","health","environment","innovation","community","education"];
+var DECK_BG=["#f7c8d8","#bfe3c6","#d9c7f0","#f9dc6b","#bce6fa","#ffd9c0","#e0f661","#aac2aa","#f3bd77","#9ec3d5"];
+var DECK_ACCENT=["#fa8e66","#c4f041","#f7c8d8","#f3bd77","#9ec3d5","#e63b2e","#aac2aa","#f9dc6b","#d9c7f0","#bce6fa"];
+var DECK_CARD_COLORS=["#c4f041","#bce6fa","#f7c8d8","#f9dc6b","#d9c7f0","#fa8e66","#bfe3c6","#f3bd77","#9ec3d5","#e0f661","#ffd9c0","#aac2aa"];
+var DECK_VARIANTS=["color","white","color","black","white","color","white","color","black","color"];
+var DECK_DIRS=[1,-1,1,1,-1,-1,1,-1,1,-1,-1,1];
+var DECK_ICONS={
+ kindness:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2z"/></svg>',
+ wildlife:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="5.2" cy="10.5" rx="2" ry="2.7" transform="rotate(-18 5.2 10.5)"/><ellipse cx="9" cy="6.8" rx="2.1" ry="2.9" transform="rotate(-6 9 6.8)"/><ellipse cx="15" cy="6.8" rx="2.1" ry="2.9" transform="rotate(6 15 6.8)"/><ellipse cx="18.8" cy="10.5" rx="2" ry="2.7" transform="rotate(18 18.8 10.5)"/></svg>',
+ environment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 5 20 4c-.6 10-5.4 15-13 15"/><path d="M5 19c2.5-5 6-8.6 10.5-11"/></svg>',
+ community:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><circle cx="17.2" cy="9" r="2.7"/><path d="M16.4 15.2c2.4.2 4 1.7 4.6 4.3"/></svg>',
+ health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.2-5 3.6 10 2.4-5H21"/></svg>',
+ innovation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>',
+ education:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.5-4.2-2-8-2v14c3.8 0 6.2.5 8 2 1.8-1.5 4.2-2 8-2V4c-3.8 0-6.2.5-8 2z"/><path d="M12 6v14"/></svg>'
+};
+var DECK_RIBBON={
+ en:{kindness:["kindness","hope","helping","sharing","caring","rescuing"],
+     wildlife:["wildlife","back to the wild","new babies","safe again","home again"],
+     health:["health","healing","recovery","lives saved","seeing again"],
+     environment:["forests","mangroves","clean water","green schools","oceans"],
+     innovation:["innovation","young inventors","medals","bright ideas","first place"],
+     community:["community","neighbours","villages","together","honoured"],
+     education:["education","back to learning","gold medals","young scientists"]},
+ id:{kindness:["kebaikan","harapan","menolong","berbagi","merawat","menyelamatkan"],
+     wildlife:["satwa liar","kembali ke alam","bayi baru","aman lagi","pulang lagi"],
+     health:["kesehatan","kesembuhan","pemulihan","jiwa terselamatkan","melihat lagi"],
+     environment:["hutan","mangrove","air bersih","sekolah hijau","lautan"],
+     innovation:["inovasi","penemu muda","medali","gagasan cerah","juara pertama"],
+     community:["komunitas","tetangga","desa","bersama","dihargai"],
+     education:["pendidikan","kembali belajar","medali emas","ilmuwan muda"]}
+};
+var DECK_RIBBON_BG=[["#c4f041","#141210"],["#141210","#c4f041"],["#f7c8d8","#141210"],["#e63b2e","#fffaf0"],["#f9dc6b","#141210"],["#bce6fa","#141210"]];
+
+function deckChunks(list){
+  /* balanced chunks of at most six: 17 -> 6+6+5, 11 -> 6+5, 7 -> 4+3 */
+  var n=list.length,parts=Math.max(1,Math.ceil(n/6)),out=[],base=Math.floor(n/parts),extra=n%parts,at=0;
+  for(var i=0;i<parts;i++){
+    var size=base+(i<extra?1:0);
+    out.push(list.slice(at,at+size));at+=size;
+  }
+  return out;
+}
+
+function deckCardHTML(s,i,n,deckIdx,globalIdx,st){
+  var variant=DECK_VARIANTS[(globalIdx+deckIdx*3)%DECK_VARIANTS.length];
+  var bg=variant==="black"?"#141210":variant==="white"?"#fffaf0":DECK_CARD_COLORS[(globalIdx+deckIdx*5)%DECK_CARD_COLORS.length];
+  var deco=DECK_CARD_COLORS[(globalIdx+deckIdx*5+4)%DECK_CARD_COLORS.length];
+  var t=title(s),len=t.length;
+  var tClass=len<42?"t-xl":len<68?"t-lg":"t-md";
+  var iconBg=DECK_CARD_COLORS[(globalIdx+7)%DECK_CARD_COLORS.length];
+  return '<article class="deck-card variant-'+variant+'" data-story="'+s.id+'" data-dir="'+DECK_DIRS[globalIdx%DECK_DIRS.length]+'" style="background:'+bg+";z-index:"+(n-i)+'">'+
+    '<div class="deck-deco deco-'+((globalIdx+deckIdx)%4)+'" style="--deco:'+deco+'" aria-hidden="true">'+
+      '<i class="d-circle" style="background:'+deco+'"></i><i class="d-arch" style="background:'+deco+'"></i><i class="d-ring"></i></div>'+
+    '<div class="deck-card-top"><span class="deck-place">'+esc(place(s))+"</span>"+
+      '<span class="deck-index" aria-hidden="true">'+(i+1)+"/"+n+"</span>"+
+      '<span class="sr-only">'+st.stack_pos(i+1,n)+"</span></div>"+
+    '<div class="deck-catrow"><span class="cat">'+STR[lang].cats[s.cat]+" \u00b7 "+STR[lang].regions[s.region]+"</span>"+
+      '<span class="deck-icon" style="background:'+iconBg+";--icon-rot:"+((globalIdx%5-2)*4)+'deg" aria-hidden="true">'+DECK_ICONS[s.cat]+"</span></div>"+
+    '<h3 class="'+tClass+'"><button type="button" class="card-title-btn">'+esc(t)+"</button></h3>"+
+    "<p>"+esc(text(s))+"</p>"+
+    '<div class="deck-actions">'+
+      '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
+      '<span class="deck-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
+    "</div>"+
+    '<span class="deck-ghost" aria-hidden="true">'+(i+1)+"</span>"+
+  "</article>";
+}
+
+function deckRibbonHTML(cat,deckIdx){
+  var words=DECK_RIBBON[lang][cat]||DECK_RIBBON[lang].kindness;
+  var seq="";
+  for(var r=0;r<3;r++)seq+=words.map(function(w){return "<span>"+esc(w)+"</span>"}).join("");
+  var bg=DECK_RIBBON_BG[deckIdx%DECK_RIBBON_BG.length];
+  return '<div class="deck-ribbon '+(deckIdx%2?"tilt-r rev":"tilt-l")+'" aria-hidden="true" style="background:'+bg[0]+";color:"+bg[1]+'">'+
+    '<div class="deck-ribbon-track">'+seq+seq+"</div></div>";
+}
+
+function decksHTML(list,st){
+  var byCat={};
+  list.forEach(function(s){(byCat[s.cat]=byCat[s.cat]||[]).push(s)});
+  var themes=DECK_ORDER.filter(function(c){return byCat[c]&&byCat[c].length});
+  var nav='<div class="deck-nav" role="group" aria-label="'+esc(st.deck_nav)+'">'+
+    themes.map(function(c,i){
+      return '<button type="button" data-deck-goto="'+c+'" style="background:'+DECK_BG[i%DECK_BG.length]+'">'+
+        esc(STR[lang].cats[c])+'<span class="n">'+byCat[c].length+"</span></button>";
+    }).join("")+"</div>";
+  var parts=[],deckIdx=0,globalIdx=0;
+  themes.forEach(function(cat){
+    var all=byCat[cat],seen=0;
+    deckChunks(all).forEach(function(chunk){
+      var n=chunk.length,align=["left","center","right"][deckIdx%3];
+      var themeName=STR[lang].cats[cat];
+      var bigClass=themeName.length<=6?"len-s":themeName.length<=9?"len-m":"len-l";
+      var badgeBg=DECK_RIBBON_BG[(deckIdx+2)%DECK_RIBBON_BG.length];
+      var badgeText=(lang==="id"?n+" cerita \u00b7 "+themeName+" \u00b7 ":n+" stories \u00b7 "+themeName+" \u00b7 ")+
+                    (lang==="id"?n+" cerita \u00b7 ":n+" stories \u00b7 ");
+      var deckHTML='<div class="deck-scroll" data-deck="'+cat+'">'+
+        '<div class="deck-panel deck-align-'+align+'" style="background-color:'+DECK_BG[deckIdx%DECK_BG.length]+";--deck-accent:"+DECK_ACCENT[deckIdx%DECK_ACCENT.length]+'">'+
+          '<div class="deck-head">'+
+            '<button type="button" class="deck-pill'+(deckIdx%3===1?" dark":"")+'" data-deck-reset aria-label="'+esc(st.deck_reset(themeName))+'">'+
+              esc(themeName)+'<span class="n">'+all.length+"</span></button>"+
+            '<span class="deck-range">'+esc(st.deck_range(seen+1,seen+n,all.length))+"</span>"+
+          "</div>"+
+          '<div class="deck-stage">'+
+            '<span class="deck-bigtitle '+bigClass+'" aria-hidden="true">'+esc(themeName)+"</span>"+
+            chunk.map(function(s,i){return deckCardHTML(s,i,n,deckIdx,globalIdx++,st)}).join("")+
+          "</div>"+
+          '<div class="deck-dots" role="group" aria-label="'+esc(themeName)+'">'+
+            chunk.map(function(s,i){
+              return '<button type="button" data-deck-dot="'+i+'"'+(i===0?' class="on" aria-current="true"':"")+' aria-label="'+esc(st.stack_pos(i+1,n)+": "+title(s))+'"></button>';
+            }).join("")+
+          "</div>"+
+          '<div class="deck-badge" aria-hidden="true" style="background:'+badgeBg[0]+";color:"+badgeBg[1]+'">'+
+            '<svg viewBox="0 0 100 100"><defs><path id="deck-badge-path-'+deckIdx+'" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>'+
+            '<text fill="currentColor"><textPath href="#deck-badge-path-'+deckIdx+'" textLength="224" lengthAdjust="spacingAndGlyphs">'+esc(badgeText)+"</textPath></text></svg>"+
+            "<b>"+n+"</b></div>"+
+          '<div class="deck-foot"><span class="deck-counter">1 / '+n+'</span>'+
+            '<span class="deck-keep">'+st.deck_keep+"</span></div>"+
+        "</div></div>";
+      parts.push({html:deckHTML,cat:cat});
+      seen+=n;deckIdx++;
+    });
+  });
+  return nav+parts.map(function(part,i){
+    return part.html+(i<parts.length-1?deckRibbonHTML(part.cat,i):"");
+  }).join("");
+}
+
+/* Scroll engine: each panel sticks, the top card flies up and tilts
+   away over its segment of the deck's scroll travel, and the cards
+   underneath peek out in layered offsets until their turn comes. */
+var deckState=[];
+function collectDecks(){
+  deckState=[];
+  document.querySelectorAll(".deck-scroll").forEach(function(box){
+    deckState.push({
+      box:box,
+      panel:box.querySelector(".deck-panel"),
+      cards:Array.prototype.slice.call(box.querySelectorAll(".deck-card")),
+      dots:Array.prototype.slice.call(box.querySelectorAll("[data-deck-dot]")),
+      counter:box.querySelector(".deck-counter"),
+      top:-1
+    });
+  });
+}
+function measureDecks(){
+  if(reducedMotion.matches)return;
+  var travel=Math.max(300,Math.min(520,window.innerHeight*0.48));
+  deckState.forEach(function(d){
+    var n=d.cards.length;
+    d.box.style.height=n>1?(d.panel.offsetHeight+(n-1)*travel+travel*0.6)+"px":"";
+  });
+}
+function deckProgress(d){
+  var rect=d.box.getBoundingClientRect();
+  var stickyTop=parseFloat(window.getComputedStyle(d.panel).top)||0;
+  var scrollable=Math.max(1,rect.height-d.panel.offsetHeight);
+  var p=(stickyTop-rect.top)/scrollable;
+  return {rect:rect,stickyTop:stickyTop,scrollable:scrollable,p:Math.max(0,Math.min(1,p))};
+}
+function updateDecks(){
+  if(reducedMotion.matches||!deckState.length)return;
+  deckState.forEach(function(d){
+    var n=d.cards.length;if(!n)return;
+    var info=deckProgress(d);
+    /* process a deck before it reaches the screen (and always once
+       at first render) so dots, counter and the peeking cards are
+       already correct when it scrolls into view */
+    if(d.top!==-1&&(info.rect.bottom<-200||info.rect.top>window.innerHeight*2))return;
+    var t=info.p*((n-1)+0.6);
+    d.cards.forEach(function(card,i){
+      var local=Math.max(0,Math.min(1,(t-i-0.3)/0.7));
+      var dir=Number(card.getAttribute("data-dir"))||1;
+      if(i===n-1)local=0;
+      if(local>=1){
+        if(card.style.visibility!=="hidden"){
+          card.style.visibility="hidden";card.style.pointerEvents="none";
+        }
+        return;
+      }
+      if(card.style.visibility==="hidden")card.style.visibility="";
+      if(local>0){
+        var fade=local<0.68?1:1-(local-0.68)/0.32;
+        card.style.transform="translateY("+(-local*116).toFixed(2)+"%) translateX("+(dir*local*13).toFixed(2)+"%) rotate("+(dir*local*9).toFixed(2)+"deg) scale("+(1+local*0.02).toFixed(4)+")";
+        card.style.opacity=fade.toFixed(3);
+        card.style.pointerEvents="none";
+      }else{
+        var depth=Math.min(3,Math.max(0,i-t));
+        card.style.transform="translateY("+(depth*13).toFixed(1)+"px) scale("+(1-depth*0.032).toFixed(4)+") rotate("+(dir*depth*1.15).toFixed(2)+"deg)";
+        card.style.opacity="1";
+        card.style.pointerEvents="";
+      }
+    });
+    var top=Math.max(0,Math.min(n-1,Math.floor(t+0.35)));
+    if(top!==d.top){
+      d.top=top;
+      d.dots.forEach(function(dot,i){
+        dot.classList.toggle("on",i===top);
+        if(i===top)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");
+      });
+      if(d.counter)d.counter.textContent=(top+1)+" / "+n;
+      d.cards.forEach(function(card,i){
+        var off=i!==top;
+        card.inert=off;
+        if(off)card.setAttribute("aria-hidden","true");else card.removeAttribute("aria-hidden");
+        if(off)card.style.pointerEvents="none";
+      });
+    }
+  });
+}
+function scrollToDeck(d,cardIdx){
+  var n=d.cards.length;
+  var stickyTop=parseFloat(window.getComputedStyle(d.panel).top)||0;
+  var scrollable=Math.max(0,d.box.offsetHeight-d.panel.offsetHeight);
+  var t=cardIdx===undefined?0:(cardIdx>=n-1?(n-1)+0.2:cardIdx+0.15);
+  var p=n>1?t/((n-1)+0.6):0;
+  var y=d.box.getBoundingClientRect().top+window.scrollY-stickyTop+p*scrollable;
+  window.scrollTo({top:Math.max(0,y),behavior:reducedMotion.matches?"auto":"smooth"});
+}
+function bindDecks(){
+  var wrap=$("#decks");
+  wrap.querySelectorAll("[data-deck-goto]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var cat=btn.getAttribute("data-deck-goto");
+      for(var i=0;i<deckState.length;i++){
+        if(deckState[i].box.getAttribute("data-deck")===cat){scrollToDeck(deckState[i]);return}
+      }
+    });
+  });
+  deckState.forEach(function(d){
+    var reset=d.box.querySelector("[data-deck-reset]");
+    if(reset)reset.addEventListener("click",function(){scrollToDeck(d)});
+    d.dots.forEach(function(dot){
+      dot.addEventListener("click",function(){scrollToDeck(d,Number(dot.getAttribute("data-deck-dot")))});
+    });
+  });
+}
+
+/* Default view: the twelve strongest picks stack large, the other 52
+   follow in themed flying-card decks. Any search, filter, or
+   non-default sort lines every matching story up in the grid instead,
+   so nothing — featured or not — can hide from a search. */
+function renderFeed(){
+  var st=STR[lang];
+  var q=state.q.trim().toLowerCase();
+  var isDefault=state.region==="all"&&state.cat==="all"&&!q&&state.sort==="new";
+  var list=STORIES.filter(function(s){
+    if(state.region!=="all"&&s.region!==state.region)return false;
+    if(state.cat!=="all"&&s.cat!==state.cat)return false;
+    if(q){
+      var hay=(s.tEn+" "+s.tId+" "+s.xEn+" "+s.xId+" "+s.placeEn+" "+s.placeId+" "+s.src+" "+STR.en.cats[s.cat]+" "+STR.id.cats[s.cat]).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort==="new")return b.d-a.d||a.id-b.id;
+    if(state.sort==="old")return a.d-b.d||a.id-b.id;
+    return title(a).localeCompare(title(b));
+  });
+  var stackHTML="",gridList=list,shown=list.length;
+  if(isDefault){
+    var featured=FEATURED.map(function(id){
+      return STORIES.filter(function(x){return x.id===id})[0];
+    }).filter(Boolean);
+    stackHTML='<div class="stack-head"><span class="hand">'+st.featured_hand+'</span>'+
+      '<span class="stack-hint">'+st.stack_hint+"</span></div>"+
+      featured.map(function(s,i){return stackCardHTML(s,i,featured.length,st)}).join("");
+    gridList=list.filter(function(s){return FEATURED.indexOf(s.id)===-1});
+    shown=STORIES.length;
+  }
+  $("#stack").innerHTML=stackHTML;
+  if(isDefault){
+    $("#decks").innerHTML=decksHTML(gridList,st);
+    $("#decks").hidden=false;
+    $("#grid").innerHTML="";
+    $("#grid").hidden=true;
+  }else{
+    $("#decks").innerHTML="";
+    $("#decks").hidden=true;
+    $("#grid").innerHTML=gridList.map(function(s,i){return gridCardHTML(s,i,st)}).join("");
+    $("#grid").hidden=false;
+  }
+  $("#grid-head").innerHTML=list.length
+    ? '<span class="hand">'+(isDefault?st.grid_hand(gridList.length):st.results_hand(list.length))+'</span>'+
+      '<span class="grid-sub">'+(isDefault?st.grid_sub:st.results_sub)+"</span>"
+    : "";
+  document.querySelector(".wave").style.display=list.length?"":"none";
+  bindCards($("#stack"));
+  bindCards($("#decks"));
+  bindCards($("#grid"));
+  collectDecks();
+  bindDecks();
   $("#empty").style.display=list.length?"none":"block";
-  $("#count-label").textContent=STR[lang].count(list.length,STORIES.length);
-  window.requestAnimationFrame(updateStack);
+  $("#count-label").textContent=STR[lang].count(shown,STORIES.length);
+  window.requestAnimationFrame(function(){measureDecks();updateStack();updateDecks()});
 }
 
 /* Every card sticks at the exact same top; the next card rises and covers
    it completely. A fully covered card is hidden so no strip of its colour
    or number can linger, and the phone GPU only composites the card being
-   covered plus the one rising over it — not all 22 layers at once. */
+   covered plus the one rising over it — not all 12 layers at once. */
 var stackTicking=false;
 function updateStack(){
   var cards=document.querySelectorAll(".stack-card");
@@ -1091,7 +1660,7 @@ function updateStack(){
     return;
   }
   /* read every position first, then write styles: interleaving the two
-     forced a synchronous layout for each of the 22 cards on every frame */
+     forced a synchronous layout for each of the 12 cards on every frame */
   var stickyTop=parseFloat(window.getComputedStyle(cards[0]).top)||0;
   var travel=Math.max(240,window.innerHeight*0.72);
   var tops=[];
@@ -1129,12 +1698,29 @@ function updateStack(){
   if(last.style.visibility==="hidden")last.style.visibility="";
   if(last._stackP!==0){last.style.transform="";last.style.filter="";last._stackP=0}
 }
-window.addEventListener("scroll",function(){
+/* rAF-throttled, with a timer fallback so the decks always settle on
+   the right card even if a frame is dropped during a fast flick */
+var stackFallback=null;
+function scheduleStackUpdate(){
   if(stackTicking)return;
   stackTicking=true;
-  window.requestAnimationFrame(function(){stackTicking=false;updateStack()});
-},{passive:true});
-window.addEventListener("resize",updateStack);
+  function run(){
+    if(!stackTicking)return;
+    stackTicking=false;
+    clearTimeout(stackFallback);
+    updateStack();updateDecks();
+  }
+  window.requestAnimationFrame(run);
+  stackFallback=setTimeout(run,140);
+}
+window.addEventListener("scroll",scheduleStackUpdate,{passive:true});
+window.addEventListener("scrollend",function(){updateStack();updateDecks()},{passive:true});
+var deckResizeTimer=null;
+window.addEventListener("resize",function(){
+  updateStack();
+  clearTimeout(deckResizeTimer);
+  deckResizeTimer=setTimeout(function(){measureDecks();updateDecks()},120);
+});
 
 function chipRow(container,keys,labels,counts,current,onPick){
   container.innerHTML="";
@@ -1155,8 +1741,8 @@ function renderChips(){
   pool.forEach(function(s){rc[s.region]++});
   chipRow($("#region-chips"),["all","id","sea","world"],STR[lang].regions,rc,state.region,function(k){state.region=k;renderChips();renderFeed()});
   var cc={all:pool.length};
-  ["wildlife","environment","community","health","innovation"].forEach(function(c){cc[c]=pool.filter(function(s){return s.cat===c}).length});
-  chipRow($("#cat-chips"),["all","wildlife","environment","community","health","innovation"],STR[lang].cats,cc,state.cat,function(k){state.cat=k;renderChips();renderFeed()});
+  ["kindness","wildlife","environment","community","health","innovation","education"].forEach(function(c){cc[c]=pool.filter(function(s){return s.cat===c}).length});
+  chipRow($("#cat-chips"),["all","kindness","wildlife","environment","community","health","innovation","education"],STR[lang].cats,cc,state.cat,function(k){state.cat=k;renderChips();renderFeed()});
 }
 
 /* ---------------- dialog ---------------- */
@@ -1234,7 +1820,7 @@ $("#run-pipe").addEventListener("click",function(){
   var pubs=[];STORIES.forEach(function(x){if(pubs.indexOf(x.src)===-1)pubs.push(x.src)});
   var rc={id:0,sea:0,world:0};STORIES.forEach(function(x){rc[x.region]++});
   var lines=lang==="id"?[
-    "$ mesin-penemuan simulasi --potret 2026-12-22",
+    "$ mesin-penemuan simulasi --potret 2026-12-23",
     "daftar sumber: "+pubs.length+" penerbit bernama tertaut dari umpan ini",
     "potret berisi "+STORIES.length+" cerita terkurasi (bukan hasil pemeriksaan langsung)",
     "wilayah: Indonesia "+rc.id+" · Asia Tenggara "+rc.sea+" · Dunia "+rc.world,
@@ -1242,7 +1828,7 @@ $("#run-pipe").addEventListener("click",function(){
     "simulasi selesai — halaman statis ini tidak memeriksa apa pun secara langsung",
     "saluran sungguhan akan berjalan sesuai jadwal setelah diterbitkan ✓"
   ]:[
-    "$ discovery-engine simulate --snapshot 2026-12-22",
+    "$ discovery-engine simulate --snapshot 2026-12-23",
     "registry: "+pubs.length+" named publishers linked from this feed",
     "snapshot holds "+STORIES.length+" curated stories (not a live poll)",
     "regions: Indonesia "+rc.id+" · Southeast Asia "+rc.sea+" · World "+rc.world,
@@ -1312,6 +1898,10 @@ $("#lang-en").addEventListener("click",function(){setLang("en")});
 $("#lang-id").addEventListener("click",function(){setLang("id")});
 
 buildRotator();renderChips();renderFeed();renderRegistry();
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(function(){measureDecks();updateDecks()});
+}
+window.addEventListener("load",function(){measureDecks();updateDecks()});
 
 /* Anchor landing guard. scroll-padding-top alone proved unreliable on a
    real phone: opening the page with #sources left the registry heading
