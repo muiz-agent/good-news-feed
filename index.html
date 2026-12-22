@@ -243,15 +243,33 @@
   .stat b{font-size:clamp(40px,4.6vw,64px);letter-spacing:-.04em;line-height:1;display:block;font-weight:600}
   .stat span{color:var(--muted);font-size:14px;display:block;margin-top:8px;max-width:24ch}
 
-  /* FAQ */
+  /* FAQ — Loopsii-style accordion: the answer opens as a large pastel
+     rounded card that rises in, text following a beat later. Height is
+     animated with grid-template-rows (0fr -> 1fr) instead of a pixel
+     max-height, so the open answer always fits its content exactly,
+     in either language and at any width, with no jump at the end. */
   .faq{display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:48px;align-items:start}
   .faq-item{border-top:1px solid var(--line)}
   .faq-item:last-child{border-bottom:1px solid var(--line)}
-  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:none;border:0;text-align:left;padding:24px 4px;font-size:20px;font-weight:600;letter-spacing:-.02em;min-height:56px}
-  .faq-q .plus{flex:none;width:36px;height:36px;border:1.5px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;transition:transform .25s ease,background .25s ease}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:none;border:0;text-align:left;padding:24px 4px;font-size:20px;font-weight:600;letter-spacing:-.02em;min-height:56px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .faq-q .plus{flex:none;width:36px;height:36px;border:1.5px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;transition:transform .45s cubic-bezier(.34,1.45,.64,1),background .3s ease}
   .faq-item.open .plus{transform:rotate(45deg);background:var(--lime)}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-  .faq-a p{margin:0;padding:0 4px 26px;color:var(--muted);max-width:62ch;font-size:15.5px}
+  .faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.32,.72,.24,1),visibility 0s linear .55s}
+  .faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s cubic-bezier(.32,.72,.24,1),visibility 0s}
+  .faq-clip{min-height:0;overflow:hidden}
+  .faq-card{border-radius:24px;padding:clamp(22px,3.4vw,34px);margin:2px 0 24px;opacity:0;transform:translateY(20px) scale(.985);transition:opacity .35s ease,transform .45s cubic-bezier(.32,.72,.24,1)}
+  .faq-item.open .faq-card{opacity:1;transform:none;transition:opacity .45s ease .08s,transform .55s cubic-bezier(.32,.72,.24,1) .08s}
+  .faq-item:nth-child(1) .faq-card{background:var(--blue)}
+  .faq-item:nth-child(2) .faq-card{background:var(--lime2)}
+  .faq-item:nth-child(3) .faq-card{background:var(--peach)}
+  .faq-item:nth-child(4) .faq-card{background:var(--sage)}
+  .faq-item:nth-child(5) .faq-card{background:var(--blue2)}
+  .faq-item:nth-child(6) .faq-card{background:var(--coral)}
+  .faq-a p{margin:0;color:var(--ink2);max-width:62ch;font-size:16px;line-height:1.6;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .4s cubic-bezier(.32,.72,.24,1)}
+  .faq-item.open .faq-a p{opacity:1;transform:none;transition:opacity .45s ease .2s,transform .5s cubic-bezier(.32,.72,.24,1) .2s}
+  @media (prefers-reduced-motion:reduce){
+    .faq-q .plus,.faq-a,.faq-item.open .faq-a,.faq-card,.faq-item.open .faq-card,.faq-a p,.faq-item.open .faq-a p{transition:none}
+  }
 
   /* CTA + footer */
   .cta{background:var(--lime);border-radius:28px;padding:clamp(44px,6vw,80px);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
@@ -629,17 +647,17 @@
         </div>
         <div class="reveal" id="faq-list">
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q1">Do I need an account to read?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a1">No. The feed is public and free for anyone, forever. There is no sign-up, no paywall, and no tracking — open the page and read.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a1">No. The feed is public and free for anyone, forever. There is no sign-up, no paywall, and no tracking — open the page and read.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q2">Are these stories real?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a2">Yes. Every card is a real reported event and links to a named publisher — a UN agency, a zoo, a university, a government. Where an outlet carried another organisation’s report, the card names that origin in brackets. Tap “Read the source” on any card and check it yourself.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a2">Yes. Every card is a real reported event and links to a named publisher — a UN agency, a zoo, a university, a government. Where an outlet carried another organisation’s report, the card names that origin in brackets. Tap “Read the source” on any card and check it yourself.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q3">How would new content be discovered?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a3">This page is a static snapshot curated on 22 December 2026, so nothing here polls live yet. The pipeline designed for it would poll a registry of trusted publishers on a schedule, score stories for genuine positivity, remove duplicates, verify the named source, and publish what passes. The simulation above walks those five steps using this snapshot’s real counts.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a3">This page is a static snapshot curated on 22 December 2026, so nothing here polls live yet. The pipeline designed for it would poll a registry of trusted publishers on a schedule, score stories for genuine positivity, remove duplicates, verify the named source, and publish what passes. The simulation above walks those five steps using this snapshot’s real counts.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q4">Why so much Indonesia?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a4">Because good news is local first. Ten of the first twenty-two stories are Indonesian, six more are Southeast Asian (Bhutan counted with WHO’s Southeast Asia region), and six come from the wider world — so the feed feels like home and still shows the planet.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a4">Because good news is local first. Ten of the first twenty-two stories are Indonesian, six more are Southeast Asian (Bhutan counted with WHO’s Southeast Asia region), and six come from the wider world — so the feed feels like home and still shows the planet.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q5">Is it open source?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a5">It is designed to be: the pipeline blueprint and registry format on this page are intended for release under the MIT licence once the public repository is published. Until that repository exists, treat the config above as a design, not a download.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a5">It is designed to be: the pipeline blueprint and registry format on this page are intended for release under the MIT licence once the public repository is published. Until that repository exists, treat the config above as a design, not a download.</p></div></div></div></div>
           <div class="faq-item"><button class="faq-q" type="button"><span data-i18n="q6">What is this page for?</span><span class="plus">+</span></button>
-            <div class="faq-a"><p data-i18n="a6">It was built for poidh Base Bounty 1627: “Build a social feed that only shows good things happening in the world.” The bounty page is linked in the footer.</p></div></div>
+            <div class="faq-a"><div class="faq-clip"><div class="faq-card"><p data-i18n="a6">It was built for poidh Base Bounty 1627: “Build a social feed that only shows good things happening in the world.” The bounty page is linked in the footer.</p></div></div></div></div>
         </div>
       </div>
     </div>
@@ -1120,16 +1138,19 @@ $("#reset").addEventListener("click",function(){
 });
 
 /* ---------------- FAQ ---------------- */
+/* Height is animated in CSS (grid-template-rows), never set in pixels
+   here, so an open answer always fits its content exactly — including
+   after a language switch or a resize. */
 document.querySelectorAll(".faq-item").forEach(function(item){
-  var btn=item.querySelector(".faq-q"),ans=item.querySelector(".faq-a");
+  var btn=item.querySelector(".faq-q");
   btn.setAttribute("aria-expanded","false");
   btn.addEventListener("click",function(){
     var open=item.classList.contains("open");
     document.querySelectorAll(".faq-item.open").forEach(function(o){
-      o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight="0";
+      o.classList.remove("open");
       o.querySelector(".faq-q").setAttribute("aria-expanded","false");
     });
-    if(!open){item.classList.add("open");ans.style.maxHeight=ans.scrollHeight+"px";btn.setAttribute("aria-expanded","true")}
+    if(!open){item.classList.add("open");btn.setAttribute("aria-expanded","true")}
   });
 });
 
