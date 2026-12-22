@@ -138,7 +138,7 @@
   .blackband .swap .hand{font-size:34px;color:#fff}
 
   /* ---------- feed ---------- */
-  .feed-tools{position:sticky;top:84px;z-index:40;background:rgba(240,240,240,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+  .feed-tools{position:relative;background:rgba(240,240,240,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{border:1.5px solid #000;background:#fff;border-radius:999px;padding:9px 17px;font-size:14px;font-weight:600;min-height:40px;transition:background .15s ease}
   .chip:hover{background:var(--lime2)}
@@ -175,7 +175,7 @@
   .stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
   .stack-head .hand{font-size:30px;transform:rotate(-2deg);display:inline-block}
   .stack-hint{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .stack-card{position:sticky;top:calc(96px + var(--i)*10px);display:grid;grid-template-columns:1.08fr .92fr;height:clamp(480px,calc(100vh - 132px),604px);border:1.5px solid #000;border-radius:30px;overflow:hidden;margin-bottom:clamp(44px,11vh,104px);box-shadow:0 18px 50px rgba(0,0,0,.13);transform-origin:center top;will-change:transform}
+  .stack-card{position:sticky;top:calc(96px + var(--i)*10px);display:grid;grid-template-columns:1.08fr .92fr;height:clamp(480px,calc(100vh - 132px),604px);border:1.5px solid #000;border-radius:30px;overflow:hidden;margin-bottom:clamp(36px,8vh,72px);box-shadow:0 18px 50px rgba(0,0,0,.13);transform-origin:center top;will-change:transform}
   .stack-card:last-child{margin-bottom:0}
   .stack-body{padding:clamp(30px,3.6vw,48px);display:flex;flex-direction:column;gap:13px;justify-content:center;min-width:0}
   .stack-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -284,18 +284,17 @@
     .hero-grid,.sec-head,.faq,.cta{grid-template-columns:1fr}
     .mosaic{grid-template-columns:repeat(7,1fr);margin:0}
     .mosaic .tile:nth-child(n+22){display:none}
-    .stack-card{grid-template-columns:1fr;grid-template-rows:138px 1fr;top:calc(122px + var(--i)*8px);height:clamp(540px,calc(100dvh - 140px),664px);border-radius:26px;margin-bottom:clamp(36px,9vh,80px)}
+    .stack-card{grid-template-columns:1fr;grid-template-rows:112px 1fr;top:calc(122px + var(--i)*8px);height:clamp(520px,calc(100dvh - 140px),620px);border-radius:26px;margin-bottom:clamp(30px,7vh,64px)}
     .stack-art{order:-1}
     .stack-art .big-no{font-size:64px;right:16px;bottom:2px}
-    .stack-body{padding:22px 24px 26px;gap:10px;justify-content:flex-start}
-    .stack-body h3{font-size:clamp(26px,7.4vw,33px)}
-    .stack-body p{font-size:15.5px}
+    .stack-body{padding:20px 24px 22px;gap:8px;justify-content:center}
+    .stack-body h3{font-size:clamp(24px,6.8vw,30px)}
+    .stack-body p{font-size:15px;line-height:1.45}
     .stack .hand{font-size:25px}
     .featured-stats{gap:20px}
     .featured-stats b{font-size:23px}
     .foot-grid{grid-template-columns:1fr 1fr}
     section{padding-top:80px}
-    .feed-tools{top:78px}
   }
   @media (max-width:560px){
     .grid{grid-template-columns:1fr}
@@ -456,8 +455,6 @@
         <p data-i18n="feed_p">Snapshot curated 22 December 2026 from named publishers. Tap any card for the short version, or jump straight to the linked report and read it in full.</p>
       </div>
 
-      <div class="stack" id="featured"></div>
-
       <div class="feed-tools" role="region" aria-label="Feed filters">
         <div class="chips" id="region-chips"></div>
         <div class="feed-row">
@@ -480,7 +477,7 @@
         <span class="label" id="count-label"></span>
         <span class="hand" data-i18n="feed_note">every card = one checked source</span>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="stack" id="stack"></div>
       <div class="empty" id="empty">
         <span class="hand" data-i18n="empty_hand">hmm, nothing here…</span>
         <p class="muted" data-i18n="empty_p">No story matches that combination yet. Try clearing the search or picking another region.</p>
@@ -761,7 +758,6 @@ var STORIES=[
  xEn:"Camera traps recorded five tigers, including two cubs, in Salak Phra after prey populations were restored since 2011.",
  xId:"Kamera jebak merekam lima harimau termasuk dua anak di Salak Phra setelah mangsa dipulihkan sejak 2011."}
 ];
-var FEATURED_IDS=[2,6,15,21,9,11];
 var STACK_COLORS=["#c4f041","#f3bd77","#bce6fa","#e0f661","#fa8e66","#aac2aa"];
 
 /* ---------------- i18n ---------------- */
@@ -818,18 +814,18 @@ dlg_read:"Baca sumbernya",dlg_copy:"Salin tautan cerita",dlg_copied:"Tersalin �
 var STR={
 en:{regions:{all:"All regions",id:"Indonesia",sea:"Southeast Asia",world:"World"},
  cats:{all:"All topics",wildlife:"Wildlife",environment:"Environment",community:"Community",health:"Health",innovation:"Innovation"},
- read:"Read source",featured_hand:"six stories to start with",featured_src:"Source",
+ read:"Read source",featured_hand:"every story, one stack",featured_src:"Source",
  stack_hint:"Keep scrolling ↓",stack_pos:function(i,n){return "Story "+i+" of "+n;},
  fstat1:"orangutans released since 2016",fstat2:"babies born in the wild",fstat3:"national park, West Kalimantan",
- count:function(n,total){return "Showing "+n+" of "+total+" stories · featured story included";},
+ count:function(n,total){return "Showing "+n+" of "+total+" stories";},
  rot:["good","hopeful","kind","bright"],
  runAgain:"Run it again",running:"Running…"},
 id:{regions:{all:"Semua wilayah",id:"Indonesia",sea:"Asia Tenggara",world:"Dunia"},
  cats:{all:"Semua topik",wildlife:"Satwa liar",environment:"Lingkungan",community:"Komunitas",health:"Kesehatan",innovation:"Inovasi"},
- read:"Baca sumber",featured_hand:"enam cerita untuk memulai",featured_src:"Sumber",
+ read:"Baca sumber",featured_hand:"semua cerita, satu tumpukan",featured_src:"Sumber",
  stack_hint:"Terus gulir ↓",stack_pos:function(i,n){return "Cerita "+i+" dari "+n;},
  fstat1:"orangutan dilepas sejak 2016",fstat2:"bayi lahir di alam liar",fstat3:"taman nasional, Kalimantan Barat",
- count:function(n,total){return "Menampilkan "+n+" dari "+total+" cerita · cerita utama termasuk";},
+ count:function(n,total){return "Menampilkan "+n+" dari "+total+" cerita";},
  rot:["baik","hangat","cerah","indah"],
  runAgain:"Jalankan lagi",running:"Berjalan…"}
 };
@@ -893,43 +889,61 @@ function text(s){return lang==="id"?s.xId:s.xEn}
 function place(s){return lang==="id"?s.placeId:s.placeEn}
 function date(s){return lang==="id"?s.dateId:s.dateEn}
 
-function renderFeatured(){
+function renderFeed(){
   var st=STR[lang];
-  var picks=FEATURED_IDS.map(function(id){
-    return STORIES.filter(function(x){return x.id===id})[0];
+  var q=state.q.trim().toLowerCase();
+  var list=STORIES.filter(function(s){
+    if(state.region!=="all"&&s.region!==state.region)return false;
+    if(state.cat!=="all"&&s.cat!==state.cat)return false;
+    if(q){
+      var hay=(s.tEn+" "+s.tId+" "+s.xEn+" "+s.xId+" "+s.placeEn+" "+s.placeId+" "+s.src).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
   });
-  var html='<div class="stack-head"><span class="hand">'+st.featured_hand+'</span>'+
-    '<span class="stack-hint">'+st.stack_hint+"</span></div>";
-  picks.forEach(function(s,i){
-    html+=
-    '<article class="stack-card" style="--i:'+i+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
-      '<div class="stack-body">'+
-        '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
-          '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+picks.length+"</span>"+
-          '<span class="sr-only">'+st.stack_pos(i+1,picks.length)+"</span></div>"+
-        '<span class="cat">'+STR[lang].cats[s.cat]+" · "+STR[lang].regions[s.region]+"</span>"+
-        '<h3><button type="button" class="card-title-btn" data-stack-open="'+s.id+'">'+esc(title(s))+"</button></h3>"+
-        "<p>"+esc(text(s))+"</p>"+
-        (s.id===2
-          ? '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"
-          : "")+
-        '<div class="stack-actions">'+
-          '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
-          '<span class="stack-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
+  list.sort(function(a,b){
+    if(state.sort==="new")return b.d-a.d;
+    if(state.sort==="old")return a.d-b.d;
+    return title(a).localeCompare(title(b));
+  });
+  var html="";
+  if(list.length){
+    html='<div class="stack-head"><span class="hand">'+st.featured_hand+'</span>'+
+      '<span class="stack-hint">'+st.stack_hint+"</span></div>";
+    list.forEach(function(s,i){
+      html+=
+      '<article class="stack-card" data-story="'+s.id+'" style="--i:'+Math.min(i,5)+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
+        '<div class="stack-body">'+
+          '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
+            '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+list.length+"</span>"+
+            '<span class="sr-only">'+st.stack_pos(i+1,list.length)+"</span></div>"+
+          '<span class="cat">'+STR[lang].cats[s.cat]+" \u00b7 "+STR[lang].regions[s.region]+"</span>"+
+          '<h3><button type="button" class="card-title-btn">'+esc(title(s))+"</button></h3>"+
+          "<p>"+esc(text(s))+"</p>"+
+          (s.id===2
+            ? '<div class="featured-stats"><div><b>91</b><span>'+st.fstat1+'</span></div><div><b>8</b><span>'+st.fstat2+'</span></div><div><b>2016</b><span>'+st.fstat3+"</span></div></div>"
+            : "")+
+          '<div class="stack-actions">'+
+            '<a class="btn" href="'+s.url+'" target="_blank" rel="noopener">'+st.read+'<span class="arr">\u2197</span></a>'+
+            '<span class="stack-meta">'+st.featured_src+": "+esc(s.src)+" \u00b7 "+esc(date(s))+"</span>"+
+          "</div>"+
         "</div>"+
-      "</div>"+
-      '<div class="stack-art" aria-hidden="true">'+artHTML(s,true)+
-        '<span class="big-no">'+(i+1)+"</span></div>"+
-    "</article>";
-  });
-  $("#featured").innerHTML=html;
-  $("#featured").querySelectorAll("[data-stack-open]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var id=Number(btn.getAttribute("data-stack-open"));
+        '<div class="stack-art" aria-hidden="true">'+artHTML(s,true)+
+          '<span class="big-no">'+(i+1)+"</span></div>"+
+      "</article>";
+    });
+  }
+  $("#stack").innerHTML=html;
+  $("#stack").querySelectorAll(".stack-card").forEach(function(card){
+    card.addEventListener("click",function(e){
+      if(e.target.closest("a"))return;
+      var id=Number(card.getAttribute("data-story"));
       openStory(STORIES.filter(function(x){return x.id===id})[0]);
     });
   });
-  updateStack();
+  $("#empty").style.display=list.length?"none":"block";
+  $("#count-label").textContent=STR[lang].count(list.length,STORIES.length);
+  window.requestAnimationFrame(updateStack);
 }
 
 /* covered stack cards shrink slightly behind the next one */
@@ -977,52 +991,10 @@ function renderChips(){
   var pool=STORIES;
   var rc={all:pool.length,id:0,sea:0,world:0};
   pool.forEach(function(s){rc[s.region]++});
-  chipRow($("#region-chips"),["all","id","sea","world"],STR[lang].regions,rc,state.region,function(k){state.region=k;renderChips();renderGrid()});
+  chipRow($("#region-chips"),["all","id","sea","world"],STR[lang].regions,rc,state.region,function(k){state.region=k;renderChips();renderFeed()});
   var cc={all:pool.length};
   ["wildlife","environment","community","health","innovation"].forEach(function(c){cc[c]=pool.filter(function(s){return s.cat===c}).length});
-  chipRow($("#cat-chips"),["all","wildlife","environment","community","health","innovation"],STR[lang].cats,cc,state.cat,function(k){state.cat=k;renderChips();renderGrid()});
-}
-
-function renderGrid(){
-  var pool=STORIES;
-  var q=state.q.trim().toLowerCase();
-  var list=pool.filter(function(s){
-    if(state.region!=="all"&&s.region!==state.region)return false;
-    if(state.cat!=="all"&&s.cat!==state.cat)return false;
-    if(q){
-      var hay=(s.tEn+" "+s.tId+" "+s.xEn+" "+s.xId+" "+s.placeEn+" "+s.placeId+" "+s.src).toLowerCase();
-      if(hay.indexOf(q)===-1)return false;
-    }
-    return true;
-  });
-  list.sort(function(a,b){
-    if(state.sort==="new")return b.d-a.d;
-    if(state.sort==="old")return a.d-b.d;
-    return title(a).localeCompare(title(b));
-  });
-  var grid=$("#grid");
-  grid.innerHTML="";
-  list.forEach(function(s){
-    var card=el(
-      '<article class="card">'+
-        '<div class="card-art">'+artHTML(s,false)+
-          '<span class="place">'+esc(place(s))+"</span>"+
-          '<span class="big-no">'+(s.id<10?"0":"")+s.id+"</span></div>"+
-        '<div class="card-body">'+
-          '<div class="card-top"><span class="cat">'+STR[lang].cats[s.cat]+" · "+STR[lang].regions[s.region]+"</span><time>"+esc(date(s))+"</time></div>"+
-          '<h3><button type="button" class="card-title-btn">'+esc(title(s))+"</button></h3><p>"+esc(text(s))+"</p>"+
-          '<div class="card-foot"><span class="src">'+esc(s.src)+"</span>"+
-          '<a class="read" href="'+s.url+'" target="_blank" rel="noopener">'+STR[lang].read+" ↗</a></div>"+
-        "</div></article>");
-    card.addEventListener("click",function(e){
-      if(e.target.closest("a"))return;
-      openStory(s);
-    });
-    grid.appendChild(card);
-  });
-  $("#empty").style.display=list.length?"none":"block";
-  grid.style.display=list.length?"grid":"none";
-  $("#count-label").textContent=STR[lang].count(list.length,pool.length);
+  chipRow($("#cat-chips"),["all","wildlife","environment","community","health","innovation"],STR[lang].cats,cc,state.cat,function(k){state.cat=k;renderChips();renderFeed()});
 }
 
 /* ---------------- dialog ---------------- */
@@ -1060,12 +1032,12 @@ function renderRegistry(){
 }
 
 /* ---------------- filters wiring ---------------- */
-$("#search").addEventListener("input",function(e){state.q=e.target.value;renderGrid()});
-$("#sort").addEventListener("change",function(e){state.sort=e.target.value;renderGrid()});
+$("#search").addEventListener("input",function(e){state.q=e.target.value;renderFeed()});
+$("#sort").addEventListener("change",function(e){state.sort=e.target.value;renderFeed()});
 $("#reset").addEventListener("click",function(){
   state={region:"all",cat:"all",q:"",sort:"new"};
   $("#search").value="";$("#sort").value="new";
-  renderChips();renderGrid();
+  renderChips();renderFeed();
 });
 
 /* ---------------- FAQ ---------------- */
@@ -1166,12 +1138,12 @@ function setLang(next){
   $("#lang-en").setAttribute("aria-pressed",next==="en"?"true":"false");
   $("#lang-id").setAttribute("aria-pressed",next==="id"?"true":"false");
   $("#dlg-close").setAttribute("aria-label",next==="id"?"Tutup":"Close");
-  buildRotator();renderFeatured();renderChips();renderGrid();
+  buildRotator();renderChips();renderFeed();
 }
 $("#lang-en").addEventListener("click",function(){setLang("en")});
 $("#lang-id").addEventListener("click",function(){setLang("id")});
 
-buildRotator();renderFeatured();renderChips();renderGrid();renderRegistry();
+buildRotator();renderChips();renderFeed();renderRegistry();
 })();
 </script>
 </body>
