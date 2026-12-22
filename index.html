@@ -175,7 +175,7 @@
   .stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
   .stack-head .hand{font-size:30px;transform:rotate(-2deg);display:inline-block}
   .stack-hint{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .stack-card{position:sticky;top:96px;display:grid;grid-template-columns:1.08fr .92fr;height:clamp(480px,calc(100vh - 132px),604px);border:1.5px solid #000;border-radius:30px;overflow:hidden;margin-bottom:clamp(56px,10vh,96px);box-shadow:0 18px 50px rgba(0,0,0,.13);transform-origin:center top;will-change:transform}
+  .stack-card{position:sticky;top:96px;display:grid;grid-template-columns:1.08fr .92fr;height:clamp(480px,calc(100vh - 132px),604px);border:1.5px solid #000;border-radius:30px;overflow:hidden;margin-bottom:clamp(56px,10vh,96px);box-shadow:0 18px 50px rgba(0,0,0,.13);transform-origin:center top}
   .stack-card:last-child{margin-bottom:0}
   .stack-body{padding:clamp(30px,3.6vw,48px);display:flex;flex-direction:column;gap:13px;justify-content:center;min-width:0}
   .stack-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
@@ -290,7 +290,7 @@
     .hero-grid,.sec-head,.faq,.cta{grid-template-columns:1fr}
     .mosaic{grid-template-columns:repeat(7,1fr);margin:0}
     .mosaic .tile:nth-child(n+22){display:none}
-    .stack-card{grid-template-columns:1fr;grid-template-rows:112px 1fr;top:calc(122px + var(--i)*8px);height:clamp(520px,calc(100dvh - 140px),620px);border-radius:26px;margin-bottom:clamp(30px,7vh,64px)}
+    .stack-card{grid-template-columns:1fr;grid-template-rows:112px 1fr;top:122px;height:clamp(520px,calc(100vh - 140px),620px);height:clamp(520px,calc(100svh - 140px),620px);border-radius:26px;margin-bottom:clamp(30px,7vh,64px)}
     .stack-art{order:-1}
     .stack-art .big-no{font-size:64px;right:16px;bottom:2px}
     .stack-body{padding:20px 24px 22px;gap:8px;justify-content:center}
@@ -321,7 +321,7 @@
     .nav-links a{padding:7px 6px;font-size:12.5px}
     .lang button{padding:6px 8px}
     .stack-head{margin-bottom:16px}
-    .stack-card{top:102px;grid-template-rows:56px 1fr;height:clamp(486px,calc(100dvh - 124px),524px);margin-bottom:80px}
+    .stack-card{top:102px;grid-template-rows:56px 1fr;height:clamp(486px,calc(100vh - 124px),524px);height:clamp(486px,calc(100svh - 124px),524px);margin-bottom:80px}
     .stack-art .big-no{font-size:46px;right:14px;bottom:0}
     .stack-body{padding:14px 18px 16px;gap:6px;justify-content:center}
     .stack-place{font-size:10px;letter-spacing:.06em;padding:5px 10px;max-width:calc(100% - 62px)}
@@ -938,7 +938,7 @@ function renderFeed(){
       '<span class="stack-hint">'+st.stack_hint+"</span></div>";
     list.forEach(function(s,i){
       html+=
-      '<article class="stack-card" data-story="'+s.id+'" style="--i:'+Math.min(i,5)+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
+      '<article class="stack-card" data-story="'+s.id+'" style="z-index:'+(i+1)+";background:"+STACK_COLORS[i%STACK_COLORS.length]+'">'+
         '<div class="stack-body">'+
           '<div class="stack-top"><span class="stack-place">'+esc(place(s))+"</span>"+
             '<span class="stack-index" aria-hidden="true">'+(i+1)+"/"+list.length+"</span>"+
@@ -972,26 +972,56 @@ function renderFeed(){
   window.requestAnimationFrame(updateStack);
 }
 
-/* covered stack cards shrink slightly behind the next one */
+/* Every card sticks at the exact same top; the next card rises and covers
+   it completely. A fully covered card is hidden so no strip of its colour
+   or number can linger, and the phone GPU only composites the card being
+   covered plus the one rising over it — not all 22 layers at once. */
 var stackTicking=false;
 function updateStack(){
   var cards=document.querySelectorAll(".stack-card");
   if(!cards.length)return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    cards.forEach(function(c){c.style.transform="";c.style.filter=""});
+    cards.forEach(function(c){c.style.transform="";c.style.filter="";c.style.visibility=""});
     return;
   }
+  /* read every position first, then write styles: interleaving the two
+     forced a synchronous layout for each of the 22 cards on every frame */
+  var stickyTop=parseFloat(window.getComputedStyle(cards[0]).top)||0;
+  var travel=Math.max(240,window.innerHeight*0.72);
+  var tops=[];
+  for(var r=0;r<cards.length;r++)tops.push(cards[r].getBoundingClientRect().top);
   for(var i=0;i<cards.length-1;i++){
-    var nextTop=cards[i+1].getBoundingClientRect().top;
-    var stickyTop=parseFloat(window.getComputedStyle(cards[i]).top)||0;
-    var travel=Math.max(240,window.innerHeight*0.72);
-    var p=1-(nextTop-stickyTop)/travel;
+    var card=cards[i];
+    var p=1-(tops[i+1]-stickyTop)/travel;
     p=Math.max(0,Math.min(1,p));
-    cards[i].style.transform="scale("+(1-p*0.08).toFixed(4)+")";
-    cards[i].style.filter="brightness("+(1-p*0.07).toFixed(4)+")";
+    if(p>=1){
+      /* fully covered: take it out of compositing entirely */
+      if(card.style.visibility!=="hidden"){
+        card.style.visibility="hidden";
+        card.style.transform="scale(0.96)";
+        card.style.filter="brightness(0.93)";
+        card._stackP=-1;
+      }
+      continue;
+    }
+    if(card.style.visibility==="hidden")card.style.visibility="";
+    if(p<=0){
+      if(card._stackP!==0){
+        card.style.transform="";
+        card.style.filter="";
+        card._stackP=0;
+      }
+      continue;
+    }
+    var key=Math.round(p*240);
+    if(card._stackP===key)continue;
+    card._stackP=key;
+    card.style.transform="scale("+(1-p*0.04).toFixed(4)+")";
+    card.style.filter="brightness("+(1-p*0.07).toFixed(4)+")";
   }
-  cards[cards.length-1].style.transform="";
-  cards[cards.length-1].style.filter="";
+  var last=cards[cards.length-1];
+  if(last.style.visibility==="hidden")last.style.visibility="";
+  if(last._stackP!==0){last.style.transform="";last.style.filter="";last._stackP=0}
 }
 window.addEventListener("scroll",function(){
   if(stackTicking)return;
