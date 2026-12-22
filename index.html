@@ -116,11 +116,7 @@
   .orbit{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
   .orbit .ring{position:absolute;inset:9%;border:1.5px dashed rgba(0,0,0,.35);border-radius:50%}
   .orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;letter-spacing:-.02em;font-size:clamp(15px,2vw,20px);padding:12px}
-  .orbit .rotor{position:absolute;inset:0;animation:orbit-spin 30s linear infinite;will-change:transform}
-  @keyframes orbit-spin{to{transform:rotate(360deg)}}
-  @keyframes orbit-counter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
-  .orbit .sat{position:absolute;width:19%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:8px;transform:translate(-50%,-50%);animation:orbit-counter 30s linear infinite;will-change:transform}
-  .orbit:hover .rotor,.orbit:hover .sat{animation-play-state:paused}
+  .orbit .sat{position:absolute;width:19%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:8px;transform:translate(-50%,-50%)}
   .orbit .sat.c{border-radius:50%}
   .orbit .sat.s{border-radius:14px}
   .principles{display:grid;gap:0}
@@ -304,7 +300,6 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .ticker-track{animation:none}
-    .orbit .rotor,.orbit .sat{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
     h1 .rot span{transition:none}
     .card,.btn{transition:none}
@@ -382,16 +377,14 @@
         <div class="orbit reveal" aria-hidden="true">
           <div class="ring"></div>
           <div class="core" data-i18n="orbit_core">good news only</div>
-          <div class="rotor">
           <div class="sat c" style="left:50%;top:9%;background:var(--blue2)" data-i18n="sat1">Wildlife</div>
-          <div class="sat c" style="left:79%;top:21%;background:var(--lime)" data-i18n="sat2">Health</div>
-          <div class="sat s" style="left:91%;top:50%;background:var(--peach)" data-i18n="sat3">Schools</div>
-          <div class="sat s" style="left:79%;top:79%;background:var(--blue)" data-i18n="sat4">Oceans</div>
-          <div class="sat c" style="left:50%;top:91%;background:var(--lime2)" data-i18n="sat5">Forests</div>
-          <div class="sat s" style="left:21%;top:79%;background:var(--sage)" data-i18n="sat6">Villages</div>
-          <div class="sat s" style="left:9%;top:50%;background:var(--peach)" data-i18n="sat7">Science</div>
-          <div class="sat c" style="left:21%;top:21%;background:var(--blue)" data-i18n="sat8">Kids</div>
-          </div>
+          <div class="sat c" style="left:82%;top:26%;background:var(--lime)" data-i18n="sat2">Health</div>
+          <div class="sat s" style="left:91%;top:58%;background:var(--peach)" data-i18n="sat3">Schools</div>
+          <div class="sat s" style="left:74%;top:88%;background:var(--blue)" data-i18n="sat4">Oceans</div>
+          <div class="sat c" style="left:38%;top:93%;background:var(--lime2)" data-i18n="sat5">Forests</div>
+          <div class="sat s" style="left:12%;top:76%;background:var(--sage)" data-i18n="sat6">Villages</div>
+          <div class="sat s" style="left:9%;top:42%;background:var(--peach)" data-i18n="sat7">Science</div>
+          <div class="sat c" style="left:20%;top:14%;background:var(--blue)" data-i18n="sat8">Kids</div>
         </div>
         <div class="principles reveal">
           <div class="principle"><span class="no">01</span><div>
